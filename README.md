@@ -1,21 +1,16 @@
 # pstack & mattpocock skills maps — 中文版
 
-两张 skill 地图的中文复刻：单文件 HTML 版 + Vue 3 SPA 版（iframe 承载、双图标悬浮切换）。
+两张 skill 地图的中文复刻：单文件 HTML 版 + Vue 3 SPA 版。
 
 ## 文件结构
 
 ```
-├── rea-analysis/                 # 逆向分析 + 单文件版装配（构建源）
-│   ├── pstack-map-zh.html        # pstack skill 地图中文版（单文件，~1.8 MB）
-│   ├── mattpocock/
-│   │   └── mattpocock-map-zh.html  # Matt Pocock skills 地图中文版（单文件，~0.95 MB）
-│   ├── REA-REPORT.md             # 逆向分析报告
-│   ├── build-zh.py / build-zh-mt.py  # 装配脚本
-│   └── zh/                       # 翻译 overlay JSON
-└── pstack-spa/                   # Vue 3 + Vite SPA（双页面 + 悬浮切换器）
-    ├── index.html / src/         # SPA 源码（App.vue + PageFrame 等）
-    ├── public/pages/             # iframe 承载的地图页（净化版：无顶栏/搜索/筛选）
-    └── dist/                     # 构建产物
+├── pstack-map-zh.html       # pstack skill 地图中文版（单文件，~1.8 MB）
+├── mattpocock-map-zh.html   # Matt Pocock skills 地图中文版（单文件，~0.95 MB）
+└── pstack-spa/              # Vue 3 + Vite SPA（双页面 + 悬浮切换器）
+    ├── index.html / src/    # SPA 源码（App.vue + PageFrame 等）
+    ├── public/pages/        # iframe 承载的地图页（净化版：无顶栏/搜索/筛选）
+    └── dist/                # 构建产物
 ```
 
 ## 单文件版
@@ -23,8 +18,8 @@
 直接用浏览器打开即可，无需服务器、无外部依赖：
 
 ```bash
-open rea-analysis/pstack-map-zh.html
-open rea-analysis/mattpocock/mattpocock-map-zh.html
+open pstack-map-zh.html
+open mattpocock-map-zh.html
 ```
 
 支持：搜索、按平台筛选（Claude Code / Codex / Cursor）、skill 详情对话框、同类 skill 对比（含术语释义）、SVG 地图缩放/画布模式、明暗主题。
@@ -42,26 +37,7 @@ npm run build    # 构建产物
 - 右下角双图标悬浮切换器切换 pstack ↔ mattpocock
 - iframe 页面为净化版：移除原顶栏/footer/搜索框/筛选按钮，压缩标题区，聚焦地图本体
 - 地图交互完整保留：手势缩放（滚轮/拖拽/捏合）、canvas 模式、skill 对话框、明暗主题
-
-## 装配方法（复现）
-
-中文版不是手工改 HTML，而是由装配脚本从英文原版 + 翻译 overlay JSON 生成：
-
-```
-英文原版单文件 HTML（page.html / mattpocock-map.html）
-  + zh/ 目录翻译 overlay（struct / skills / glossary / compare / 节点副标题 / youType）
-  ↓ build-zh.py / build-zh-mt.py
-中文版单文件 HTML
-```
-
-替换点覆盖 5 层：
-1. `window.SMCOMPARE=` — 对比数据（topic / rows / pick / best / glossary）
-2. `var PACK=` — 包数据（meta / L / SN / stages / cats / any / skills / youType）
-3. inline.js UI 常量（约 60 条）— 「Show all / When to use it / Overall …」及 aspect 归一化映射
-4. HTML chrome — 标题 / 副标题 / 搜索 / 工具栏 / Best-practice order / footer
-5. SVG 文本 — START / Stage N / 阶段名 / 分类名 / 节点副标题（按 data-id 逐行替换）/ gap 预折行 / aria-label / title
-
-装配后有机械对齐断言与 Chrome headless + CDP 交互冒烟（对话框打开、对比渲染、搜索过滤、SVG 文本）双保险。
+- `dist/pages/` 两个页面已包含修复：主题按钮空引用保护、相机恢复 isFinite 校验
 
 ## 翻译边界约定
 
