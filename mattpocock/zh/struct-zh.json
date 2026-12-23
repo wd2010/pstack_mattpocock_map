@@ -1,0 +1,304 @@
+{
+ "meta": {
+  "tagline": "给真正的工程师的 skills：小而可组合，拒绝凭感觉写代码。",
+  "authors": "Matt Pocock (@mattpocock)",
+  "countNote": "plugin.json 清单共 27 个 skills（20 个 engineering + 7 个 productivity）。已跳过：skills/misc/*、skills/in-progress/*（不在清单内；misc 按 .out-of-scope/frozen-misc-skills.md 已冻结）。",
+  "sources": [
+   "mattpocock/skills (GitHub)",
+   "README（总览与参考）",
+   "ask-matt SKILL.md（路由器与主流程）",
+   "plugin.json 清单（27 个 skills）",
+   "Docs 文档页",
+   "Gary Chen：1.3 更新解读（YouTube，繁体中文）"
+  ]
+ },
+ "L": {
+  "stage": "阶段",
+  "anytime": "随时可用",
+  "item": "skill",
+  "items": "skills",
+  "stageNote": "**这是一个阶段，不是 skill。**你执行的是它各分类里的 skills。",
+  "anyNote": "**不绑定某个阶段。**任何时候都可以用。"
+ },
+ "SN": {
+  "plan": "计划",
+  "design": "设计",
+  "build": "构建",
+  "test": "测试",
+  "deploy": "部署",
+  "maintain": "维护"
+ },
+ "stages": {
+  "plan": {
+   "principle": "Matt 的包**正是为这个阶段而建**。规则：==动任何代码之前先就「建什么」达成一致==——用高强度的追问把问题问透，然后写下来。",
+   "when": [
+    "当想法还很模糊 → 你正处于计划阶段：从 /grill-with-docs 开始",
+    "当答案在别人的脑子里 → 你正处于计划阶段：/to-questionnaire",
+    "当工作大到单个会话装不下 → 你正处于计划阶段：/wayfinder"
+   ],
+   "sources": [
+    "README（#1 The agent didn't do what I want）",
+    "ask-matt SKILL.md（主流程）",
+    "grilling SKILL.md"
+   ]
+  },
+  "design": {
+   "principle": "动工之前先定下**形态**：用一次性代码回答悬而未决的问题，并理顺项目的**词汇**与**模块**。==先理顺词汇，再理顺形态。==",
+   "when": [
+    "当一个问题需要一个能跑的答案 → 你正处于设计阶段：/prototype",
+    "当一个词有两个含义 → 你正处于设计阶段：/domain-modeling",
+    "当一个模块的形态不清楚 → 你正处于设计阶段：/codebase-design"
+   ],
+   "sources": [
+    "README（#2 与 #4）",
+    "ask-matt SKILL.md（主流程第 2 步）",
+    "ask-matt SKILL.md（词汇是底座）"
+   ]
+  },
+  "build": {
+   "principle": "以**小的测试先行步骤**构建。==测试先行，一次只切一片。==任何猜测之前，先给 bug 建一个反馈回路。",
+   "when": [
+    "当你手里有一张 ticket → 你正处于构建阶段：/implement",
+    "当你手里有整份 spec → 你正处于构建阶段：/implement-spec",
+    "当出现一个难缠的 bug → 你正处于构建阶段：/diagnosing-bugs"
+   ],
+   "sources": [
+    "README（#3 The code doesn't work）",
+    "ask-matt SKILL.md（主流程第 3 步）",
+    "ask-matt SKILL.md（入口：diagnosing-bugs）"
+   ]
+  },
+  "test": {
+   "principle": "测试本身发生在**构建阶段内部**（/tdd）。这个阶段做的是**审查**：==对照规范与 spec 检查整个变更==。",
+   "when": [
+    "当一个分支完成 → 你正处于测试阶段：/code-review",
+    "当 /implement 结束时 → /code-review 已经自动替你跑过"
+   ],
+   "gap": "没有单独的 QA、e2e 或浏览器测试类 skill。测试住在 /tdd（构建阶段）里；审查靠 /code-review。",
+   "sources": [
+    "code-review SKILL.md",
+    "ask-matt SKILL.md（主流程第 3 步）"
+   ]
+  },
+  "deploy": {
+   "principle": "把变更送出去：一份清晰的 **pull request**，外加一个脚本，覆盖==只有人能做的步骤==。",
+   "when": [
+    "当你打开一个 pull request → 你正处于部署阶段：/pr",
+    "当你必须手工设置 secrets 或手工切换 → 你正处于部署阶段：/wizard"
+   ],
+   "gap": "没有 CI/CD、发版或灰度类 skill。/pr 与 /wizard 是仅有的交付帮手。",
+   "sources": [
+    "pr SKILL.md",
+    "wizard SKILL.md",
+    "ask-matt SKILL.md（主流程，/pr）"
+   ]
+  },
+  "maintain": {
+   "principle": "让它保持健康：**整理新 issue**、**从会话中学习**，以及==每隔几天检查一次代码的形态==。",
+   "when": [
+    "当 issue 堆积如山 → 你正处于维护阶段：/triage",
+    "当一个会话进行得很糟 → 你正处于维护阶段：/retro",
+    "当你有空闲时间 → 你正处于维护阶段：/improve-codebase-architecture"
+   ],
+   "gap": "没有监控、日志、指标或事故类 skill。维护聚焦于 issue、agent 配置与代码形态。",
+   "sources": [
+    "ask-matt SKILL.md（入口：triage）",
+    "ask-matt SKILL.md（代码库健康）",
+    "ask-matt SKILL.md（主流程第 4 步）"
+   ]
+  }
+ },
+ "cats": {
+  "get-answers": {
+   "blurb": "查资料，或者问那个知道答案的人。",
+   "principle": "如果答案**不在你脑子里**，就去把它拿回来。==事实交给 agent 去查；决策由你来做。==",
+   "when": [
+    "当你需要来自文档或代码的事实 → 从 research 开始",
+    "当答案在别人的脑子里 → 从 to-questionnaire 开始"
+   ],
+   "chainWhy": "两者都是独立 skill，都会把结果喂给 /grill-with-docs（ask-matt Standalone 一节）。两者相互独立；这里的顺序是推断的。",
+   "sources": [
+    "ask-matt SKILL.md（Standalone：/research、/to-questionnaire）",
+    "research SKILL.md",
+    "to-questionnaire SKILL.md"
+   ]
+  },
+  "idea-to-tickets": {
+   "blurb": "主流程：追问、写 spec、切成 tickets。",
+   "principle": "一条不断线的主线：==追问 → spec → tickets==。在 tickets 存在之前，保持同一个上下文窗口。",
+   "when": [
+    "当你在仓库里有一个想法 → 从 grill-with-docs 开始",
+    "当追问结束、而构建会跨多个会话 → to-spec",
+    "当你手里有 spec → to-tickets"
+   ],
+   "chainWhy": "ask-matt 主流程第 1、3 步给出了这个顺序。上下文卫生规则说，在 /to-tickets 完成之前不要 compact 或 clear（ask-matt L36-38）。",
+   "sources": [
+    "ask-matt SKILL.md（主流程 L15-34）",
+    "ask-matt SKILL.md（上下文卫生 L36-40）",
+    "grill-with-docs SKILL.md",
+    "to-spec SKILL.md",
+    "to-tickets SKILL.md"
+   ]
+  },
+  "chart-huge": {
+   "blurb": "给大到单个会话装不下的工作。",
+   "principle": "当路看不清时，==先做决策，后动工==。完成后交接给 /to-spec。",
+   "when": [
+    "当工作大到单个会话装不下 → 从 wayfinder 开始",
+    "当地图清晰了 → to-spec"
+   ],
+   "chainWhy": "ask-matt L52-54：地图清晰后，它交接给 /to-spec，而不是 /implement。",
+   "sources": [
+    "ask-matt SKILL.md（入口：wayfinder L52-54）",
+    "wayfinder SKILL.md"
+   ]
+  },
+  "try-throwaway": {
+   "blurb": "通过搭一个快速 demo 来回答设计问题。",
+   "principle": "当一个问题靠嘴说不清时，==做一个便宜的东西出来看==。",
+   "when": [
+    "当一个问题需要一个能跑的答案 → 先交接，再跑 prototype",
+    "当 prototype 给出了答案 → 把结论带回来"
+   ],
+   "chainWhy": "ask-matt 第 2 步（L20-23）：先 handoff 出去，跑 prototype，再 handoff 回来。链条展示前两步；返回的 handoff 是第三步。",
+   "sources": [
+    "ask-matt SKILL.md（主流程第 2 步 L20-23）",
+    "handoff SKILL.md",
+    "prototype SKILL.md"
+   ]
+  },
+  "words-and-shape": {
+   "blurb": "理顺项目的词汇与模块。",
+   "principle": "好名字和深模块让之后的一切更轻松。==先理顺词汇，再理顺形态。==",
+   "when": [
+    "当一个词有两个含义 → 从 domain-modeling 开始",
+    "当一个模块的形态不清楚 → codebase-design"
+   ],
+   "chainWhy": "两者都「垫在其他 skill 底下」（ask-matt L62-67）。顺序是推断的：术语表里的词给接缝命名。",
+   "sources": [
+    "ask-matt SKILL.md（词汇是底座 L62-67）",
+    "domain-modeling SKILL.md",
+    "codebase-design SKILL.md"
+   ]
+  },
+  "build-one": {
+   "blurb": "一张 ticket 或一件小活，测试先行。",
+   "principle": "一次只建**一片**，并在提交前审查。==两张 ticket 之间清空上下文。==",
+   "when": [
+    "当你有一张 ticket 或一件小活 → 从 implement 开始",
+    "当你只要测试先行的代码 → 单独使用 tdd"
+   ],
+   "chainWhy": "implement/SKILL.md L11：尽可能在预先约定的接缝处调用 tdd。",
+   "sources": [
+    "implement SKILL.md（L11-17）",
+    "tdd SKILL.md",
+    "ask-matt SKILL.md（主流程 L26-30）"
+   ]
+  },
+  "build-spec": {
+   "blurb": "同一条集成分支上并行开跑的帮手。",
+   "principle": "把 tickets 当作一张**图**，而不是清单。==一切就绪的立刻同时开跑。==",
+   "when": [
+    "当你要编排整份 spec → 从 implement-spec 开始"
+   ],
+   "chainWhy": "implement-spec/SKILL.md L29：每个施工者为自己的 ticket 调用 tdd。",
+   "sources": [
+    "implement-spec SKILL.md（L27-36）",
+    "tdd SKILL.md"
+   ]
+  },
+  "fix-bug": {
+   "blurb": "先让 bug 按需失败，再修复它。",
+   "principle": "不要猜。==先建一个会在这只 bug 上变红的紧凑回路。==",
+   "when": [
+    "当一只 bug 抗住了第一眼排查 → 从 diagnosing-bugs 开始",
+    "当原因找到 → 用 tdd 补回归测试"
+   ],
+   "chainWhy": "diagnosing-bugs 第 5 阶段（L114）用回归测试来修复。把 tdd 列为下一步是推断的。",
+   "sources": [
+    "diagnosing-bugs SKILL.md（L18-130）",
+    "ask-matt SKILL.md（入口 L50）"
+   ]
+  },
+  "review-change": {
+   "blurb": "对照规范与 spec 审查 diff。",
+   "principle": "用新鲜的眼光审查。==两名审查者，两个问题：守规范了吗？合 spec 吗？==",
+   "when": [
+    "当一个分支或 PR 需要审查 → 从 code-review 开始"
+   ],
+   "chainWhy": "只有一个 skill。/implement 与 /implement-spec 会自动替你调用它（implement L15；implement-spec L36）。",
+   "sources": [
+    "code-review SKILL.md",
+    "implement SKILL.md（L15）"
+   ]
+  },
+  "open-pr": {
+   "blurb": "一份带证据的清晰 PR 正文。",
+   "principle": "一份 PR 应该展示**改了什么、证明它能用、以及风险有多大**。==能说明问题的最小图景。==",
+   "when": [
+    "当你打开一个 pull request → 使用 pr"
+   ],
+   "chainWhy": "只有一个 skill；每当写出 PR 时由模型自动调用（ask-matt L32）。",
+   "sources": [
+    "pr SKILL.md",
+    "ask-matt SKILL.md（主流程 L32）"
+   ]
+  },
+  "human-steps": {
+   "blurb": "secrets、仪表盘与切换操作的脚本。",
+   "principle": "如果只有人能做，==就给一个向导==，而不是一篇长文。",
+   "when": [
+    "当你必须设置 secrets 或凭据 → 使用 wizard",
+    "当一次性的迁移需要人来做 → 使用 wizard"
+   ],
+   "chainWhy": "只有一个 skill；当 agent 撞上只有你能过的墙时由模型自动调用（ask-matt L90）。",
+   "sources": [
+    "wizard SKILL.md",
+    "ask-matt SKILL.md（Standalone L90）"
+   ]
+  },
+  "sort-issues": {
+   "blurb": "把原始报告变成 agent 可接手的活。",
+   "principle": "原始报告需要**一个标签和一份简报**。==只整理不是你创建的 issue。==",
+   "when": [
+    "当 bug 和功能请求堆积如山 → 使用 triage",
+    "当一个 issue 变成 ready-for-agent → implement"
+   ],
+   "chainWhy": "ask-matt L46：triage 产出 agent-ready 的 issue，/implement 稍后会接走。",
+   "sources": [
+    "ask-matt SKILL.md（入口 L46-48）",
+    "triage SKILL.md"
+   ]
+  },
+  "learn-and-tidy": {
+   "blurb": "改进 agent 的配置与代码的形态。",
+   "principle": "会话之后，**修好环境**；每隔几天，==修好代码的形态==。",
+   "when": [
+    "当一个会话进行得很糟或一只 bug 被修好 → 从 retro 开始",
+    "当 retro 说没有好的接缝 → improve-codebase-architecture"
+   ],
+   "chainWhy": "ask-matt L50：修复之后跑 /retro；若结论是缺少接缝，那就是 /improve-codebase-architecture 的活。",
+   "sources": [
+    "ask-matt SKILL.md（主流程第 4 步 L34）",
+    "ask-matt SKILL.md（入口 L50）",
+    "ask-matt SKILL.md（代码库健康 L60）",
+    "retro SKILL.md",
+    "improve-codebase-architecture SKILL.md"
+   ]
+  }
+ },
+ "any": {
+  "router": {
+   "blurb": "大门。告诉它你的处境，它报出该用的 skills。"
+  },
+  "setup": {
+   "blurb": "每个仓库跑一次，在任何工程类 skill 之前。"
+  },
+  "interview": {
+   "blurb": "硬问题进，大白话出。被许多其他 skill 内部使用。"
+  },
+  "learn-write": {
+   "blurb": "学一个主题；写 agent 能读懂的文档。"
+  }
+ }
+}

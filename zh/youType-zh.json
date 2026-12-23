@@ -1,0 +1,23 @@
+{
+  "poteto-help": "/poteto-help 怎么让 poteto-mode 每一轮都保持开启？",
+  "how": "/how do we dedupe notifications? 是不是存在 n+1 查询？我们去重通知的逻辑是怎样的？",
+  "why": "/why 重试上限为什么定为 5 次？这个理由现在还成立吗？",
+  "teach": "/teach 给我讲讲这个 PR 怎么改了重试逻辑。说服我它修的是根因而不是症状。",
+  "recall": "/recall 把上周导出功能的进展给我同步一下",
+  "architect": "/architect 先设计导入 pipeline，再写代码。我最关心调用方怎么用它。",
+  "arena": "/arena 跑一场，5 个候选。cache key 的格式以后改起来代价很高。",
+  "swarm": "/swarm 检查 packages/ 下每个包的 check.sh。每个包一个 worker，各自出一份报告。",
+  "interrogate": "/interrogate 审问整个分支，保持怀疑态度。除非是真 bug 或回归，否则不要挑毛病。",
+  "tdd": "/poteto-mode 先复现重复写入。如果有便宜的测试路径，就用 /tdd。然后修复并重跑。",
+  "typescript-best-practices": "你在编辑 `src/api.ts`。无需命令。",
+  "unslop": "/unslop 处理 readme 的改动，不要用长破折号",
+  "technical-writing": "/technical-writing 审阅 readme 的改动",
+  "no-comments": "/no-comments 处理这份 diff",
+  "benchmark-checklist": "/benchmark-checklist 在导出提速合入 PR 之前先验证它",
+  "blast-radius": "/blast-radius 评估这次对重试超时的一行改动",
+  "thermo-nuclear-code-quality-review": "/thermo-nuclear-code-quality-review 审查新的 import 模块",
+  "what-did-i-get-done": "/what-did-i-get-done 上周",
+  "show-me-your-work": "/show-me-your-work 把你昨晚做的事同步给我",
+  "reflect": "/reflect 这次耗时太长了。把学到的经验沉淀下来，下次别再踩一遍。",
+  "correct": "/correct agent 们总是直接调用 database client，而不是走 repository 层"
+}

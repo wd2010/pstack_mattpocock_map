@@ -1,0 +1,44 @@
+{
+ "sm-sub": "Skills for real engineers: small, composable, not vibe coding.",
+ "vpill": "mattpocock-skills v1.3.1 (plugin.json), commit 49dd158",
+ "order": [
+  {
+   "n": "1",
+   "b": "Plan",
+   "small": "Matt&#x27;s pack is built for this stage. The rule:"
+  },
+  {
+   "n": "2",
+   "b": "Design",
+   "small": "Settle the shape before building: answer quest"
+  },
+  {
+   "n": "3",
+   "b": "Build",
+   "small": "Build in small test-first steps. Tests come fi"
+  },
+  {
+   "n": "4",
+   "b": "Test",
+   "small": "Testing itself happens inside Build (/tdd). Th"
+  },
+  {
+   "n": "5",
+   "b": "Deploy",
+   "small": "Get the change out: a clear pull request, and "
+  },
+  {
+   "n": "6",
+   "b": "Maintain",
+   "small": "Keep it healthy: sort new issues, learn from s"
+  }
+ ],
+ "footer": [
+  "mattpocock/skills (GitHub)",
+  "README (overview and reference)",
+  "ask-matt SKILL.md (router and flows)",
+  "plugin.json manifest (27 skills)",
+  "Docs pages",
+  "Gary Chen: 1.3 update breakdown (YouTube, zh-TW)"
+ ]
+}

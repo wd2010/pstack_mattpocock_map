@@ -1,0 +1,107 @@
+{
+ "research": [
+  "查询引用过的答案"
+ ],
+ "to-questionnaire": [
+  "把问题变成",
+  "专家问卷"
+ ],
+ "grill-with-docs": [
+  "盘问想法，写出",
+  "词汇表"
+ ],
+ "to-spec": [
+  "把共识写成",
+  "规格"
+ ],
+ "to-tickets": [
+  "把计划切成薄薄的",
+  "工单"
+ ],
+ "wayfinder": [
+  "标出重大决策，",
+  "逐一定夺"
+ ],
+ "handoff": [
+  "把会话打包交给",
+  "下一个 agent"
+ ],
+ "prototype": [
+  "搭一次性原型验证",
+  "想法"
+ ],
+ "domain-modeling": [
+  "保持词汇表与",
+  "决策记录整洁"
+ ],
+ "codebase-design": [
+  "设计小接口的",
+  "深模块"
+ ],
+ "implement": [
+  "建工单、评审、",
+  "提交"
+ ],
+ "tdd": [
+  "测试先行的",
+  "编写"
+ ],
+ "implement-spec": [
+  "带帮手建成",
+  "整份规格"
+ ],
+ "diagnosing-bugs": [
+  "先复现 bug，再修",
+  "好它"
+ ],
+ "code-review": [
+  "评审 diff：规范",
+  "与规格"
+ ],
+ "pr": [
+  "写出清晰的 PR",
+  "描述"
+ ],
+ "wizard": [
+  "把你才能做的步骤",
+  "写成脚本"
+ ],
+ "triage": [
+  "给 issue 打标签，",
+  "直到就绪"
+ ],
+ "retro": [
+  "复盘会话，改进",
+  "环境"
+ ],
+ "improve-codebase-architecture": [
+  "找出待深化的模块"
+ ],
+ "ask-matt": [
+  "把你送到合适的",
+  "skill"
+ ],
+ "setup-matt-pocock-skills": [
+  "告诉技能文档",
+  "放在哪里"
+ ],
+ "grilling": [
+  "高强度分轮",
+  "盘问你"
+ ],
+ "grill-me": [
+  "盘问你，不写",
+  "文件"
+ ],
+ "wait-what": [
+  "用大白话重讲",
+  "上一条消息"
+ ],
+ "teach": [
+  "就某个主题辅导你"
+ ],
+ "writing-for-agents": [
+  "写 agent 能读懂",
+  "的文档"
+ ]
+}

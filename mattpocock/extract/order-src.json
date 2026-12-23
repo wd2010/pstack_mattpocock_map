@@ -1,0 +1,32 @@
+[
+ {
+  "n": "1",
+  "b": "Plan",
+  "small": "Matt&#x27;s pack is built for this stage. The rule:"
+ },
+ {
+  "n": "2",
+  "b": "Design",
+  "small": "Settle the shape before building: answer quest"
+ },
+ {
+  "n": "3",
+  "b": "Build",
+  "small": "Build in small test-first steps. Tests come fi"
+ },
+ {
+  "n": "4",
+  "b": "Test",
+  "small": "Testing itself happens inside Build (/tdd). Th"
+ },
+ {
+  "n": "5",
+  "b": "Deploy",
+  "small": "Get the change out: a clear pull request, and "
+ },
+ {
+  "n": "6",
+  "b": "Maintain",
+  "small": "Keep it healthy: sort new issues, learn from s"
+ }
+]

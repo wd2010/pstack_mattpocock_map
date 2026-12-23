@@ -1,25 +1,47 @@
 # pstack & mattpocock skills maps — 中文版
 
-两张单文件 HTML skill 地图的中文复刻，基于原版英文单文件 HTML 装配（数据 JSON + inline JS + SVG 全量中文化）。
+两张 skill 地图的中文复刻：单文件 HTML 版 + Vue 3 SPA 版（iframe 承载、双图标悬浮切换）。
 
-## 文件
+## 文件结构
 
-| 文件 | 内容 | 大小 |
-|------|------|------|
-| `pstack-map-zh.html` | pstack（Cursor 插件）skill 地图中文版 | ~1.8 MB |
-| `mattpocock-map-zh.html` | Matt Pocock skills（v1.3.1, 27 skills）地图中文版 | ~0.95 MB |
+```
+├── rea-analysis/                 # 逆向分析 + 单文件版装配（构建源）
+│   ├── pstack-map-zh.html        # pstack skill 地图中文版（单文件，~1.8 MB）
+│   ├── mattpocock/
+│   │   └── mattpocock-map-zh.html  # Matt Pocock skills 地图中文版（单文件，~0.95 MB）
+│   ├── REA-REPORT.md             # 逆向分析报告
+│   ├── build-zh.py / build-zh-mt.py  # 装配脚本
+│   └── zh/                       # 翻译 overlay JSON
+└── pstack-spa/                   # Vue 3 + Vite SPA（双页面 + 悬浮切换器）
+    ├── index.html / src/         # SPA 源码（App.vue + PageFrame 等）
+    ├── public/pages/             # iframe 承载的地图页（净化版：无顶栏/搜索/筛选）
+    └── dist/                     # 构建产物
+```
 
-两个文件均为**单文件 HTML**——直接用浏览器打开即可，无需服务器、无外部依赖。
+## 单文件版
 
-## 使用方式
+直接用浏览器打开即可，无需服务器、无外部依赖：
 
 ```bash
-# 任选一个文件直接打开
-open pstack-map-zh.html
-open mattpocock-map-zh.html
+open rea-analysis/pstack-map-zh.html
+open rea-analysis/mattpocock/mattpocock-map-zh.html
 ```
 
 支持：搜索、按平台筛选（Claude Code / Codex / Cursor）、skill 详情对话框、同类 skill 对比（含术语释义）、SVG 地图缩放/画布模式、明暗主题。
+
+## SPA 版（pstack-spa）
+
+```bash
+cd pstack-spa
+npm install
+npm run dev      # 开发服务器
+npm run build    # 构建产物
+```
+
+- Vue 3 + Vite，两个地图页通过 iframe 承载、`v-show` 常驻（保留缩放/主题状态）
+- 右下角双图标悬浮切换器切换 pstack ↔ mattpocock
+- iframe 页面为净化版：移除原顶栏/footer/搜索框/筛选按钮，压缩标题区，聚焦地图本体
+- 地图交互完整保留：手势缩放（滚轮/拖拽/捏合）、canvas 模式、skill 对话框、明暗主题
 
 ## 装配方法（复现）
 

@@ -1,0 +1,155 @@
+{
+ "topic": "评审一处改动",
+ "aspects": {
+  "When": "何时使用",
+  "Strict": "严格度",
+  "Steps": "步骤",
+  "Asks you?": "是否询问你",
+  "Reviewers": "审查者",
+  "Cost": "成本",
+  "Output": "产出",
+  "Edge": "独到之处"
+ },
+ "values": {
+  "When": {
+   "pstack": "==高风险==或争议大的改动",
+   "mattpocock": "==起点==之后的全部改动",
+   "superpowers": "==每个任务==之后",
+   "impeccable": "==界面==观感如何"
+  },
+  "Strict": {
+   "pstack": "多模型、==一位裁决==",
+   "mattpocock": "两项==独立==检查",
+   "superpowers": "问题按严重度==排序==",
+   "impeccable": "逐项==打分== 0 到 4"
+  },
+  "Steps": {
+   "pstack": "圈范围、写目标、==齐发==、裁决",
+   "mattpocock": "钉起点、找规格、==双检==、报告",
+   "superpowers": "取 ID、==派出==、修复",
+   "impeccable": "==盲测==双检、汇总、追问"
+  },
+  "Asks you?": {
+   "pstack": "只在==目标不清==时",
+   "mattpocock": "问==起点==与规格",
+   "superpowers": "==不问==你任何问题",
+   "impeccable": "报告后 ==2-4 个问题=="
+  },
+  "Reviewers": {
+   "pstack": "==四个==不同的 AI 模型",
+   "mattpocock": "==两个==帮手各查一项",
+   "superpowers": "==一位==全新评审者",
+   "impeccable": "==两个==独立帮手"
+  },
+  "Cost": {
+   "pstack": "==最高==：四个模型",
+   "mattpocock": "==中等==：两个帮手",
+   "superpowers": "==最低==：一位评审者",
+   "impeccable": "==重==：浏览器加扫描器"
+  },
+  "Output": {
+   "pstack": "裁决，==不改码==",
+   "mattpocock": "两份==报告==、一份摘要",
+   "superpowers": "表扬、==问题==、裁决",
+   "impeccable": "报告 + ==存档副本=="
+  },
+  "Edge": {
+   "pstack": "模型共识==分量最重==",
+   "mattpocock": "内置==代码异味==清单",
+   "superpowers": "列出它==跳过了==什么",
+   "impeccable": "只管设计，==不管代码=="
+  }
+ },
+ "details": {
+  "When": {
+   "pstack": "人们对一处改动有分歧，或犯错代价高昂时使用。它自己的原话是「找出盲区」和「把它撕开」。例：发布带支付重试的新代码之前。",
+   "mattpocock": "你指定一个起点——commit、分支或 tag——它评审其后的一切改动。例：开 PR 前说「评审 main 之后的全部」。",
+   "superpowers": "计划中的每个任务之后必须有它，大特性完成后要有它，进 main 之前要有它。例：你完成 5 个任务里的第 2 个，进第 3 个之前先评审。",
+   "impeccable": "它评判一块屏幕看上去如何、用起来什么感受，不评判代码能否工作。例：「点评一下设置弹窗」，或丢给你主页的链接。"
+  },
+  "Strict": {
+   "pstack": "几个不同的 AI 模型评审同一处改动，然后由主 agent 整理发现、剔除吹毛求疵。例：一个模型标记缺少检查，主 agent 细看后将其驳回。",
+   "mattpocock": "它把「规范」（是否遵守团队规则）和「规格」（是否做了要求的事）分开评判，两类结果绝不混在一起。例：代码可以条条合规却做错了事：一项过、一项挂。",
+   "superpowers": "每个问题标记为 Critical、Important 或 Minor，Critical 和 Important 必须先修才能继续。例：缺加载条是 Important；一个没解释的魔法数字是 Minor。",
+   "impeccable": "十项易用性检查各打 0 到 4 分，十项全适用时总分 40。例：「防止用户犯错」得了 1 分，于是上了优先修复清单。"
+  },
+  "Steps": {
+   "pstack": "它圈定改动，写一段说明这次改动为什么而做，同时启动全部评审者，汇总发现，再分成四堆。例：改动是你分支上的全部内容，目标是「支付失败时自动重试」。",
+   "mattpocock": "它核实起点真实存在，找到规格和团队规则，同时跑两个帮手，然后并排展示两份报告。例：它从 commit message 提到的 issue #45 里找到了规格。",
+   "superpowers": "它抓取起点和终点的 commit ID，填表，派出一位评审者，然后按返回结果行动。例：起点 a7981ec，终点 3df7661。",
+   "impeccable": "一个帮手评审设计，另一个跑问题扫描器，彼此看不到对方的工作。然后主 agent 写一份报告并向你提问。例：扫描器标出一处看不清的灰色文字。"
+  },
+  "Asks you?": {
+   "pstack": "只有当它判断不出这次改动想干什么时才问。它绝不亲自改你的代码。例：分支上没有 commit message 也没有 PR 描述。",
+   "mattpocock": "你没给起点，或它找不到规格，它就会问你。例：你说「评审我的分支」，它问拿哪个 commit 做对比。",
+   "superpowers": "技能从不停下来问你；主 agent 决定修什么，还可以顶回去。例：评审者要求重命名某函数，agent 拿出测试证明没问题并拒绝。",
+   "impeccable": "报告出来后它问你先修什么、投入多深。发现的高优先级问题少于 3 个时可以省过。例：「只修前 3 个，还是全修？」"
+  },
+  "Reviewers": {
+   "pstack": "默认让 Opus、Fable、Sonnet 和 Haiku 拿到相同的指令，价值来自它们思考方式的差异。例：你可以在设置文件里改这份名单。",
+   "mattpocock": "一个帮手查规范、一个帮手查规格，并排进行，谁也带偏不了谁。例：查规范的帮手永远看不到查规格帮手的笔记。",
+   "superpowers": "一位帮手只拿到 commit 范围、一份简短摘要和计划，永远拿不到你的聊天记录。它甚至被叮嘱不许再启动更多评审者。例：它评审 a7981ec 到 3df7661，此外一无所知。",
+   "impeccable": "一个帮手评审设计；另一个跑问题扫描器，并在可能时用浏览器打开真实页面核查。例：若无法拆分工作，报告必须以 DEGRADED 警告开头。"
+  },
+  "Cost": {
+   "pstack": "四次评审运行加一次裁决，成本最高、耗时最长（据步骤推断）。例：漏掉一个 bug 代价很大时才值得。",
+   "mattpocock": "两个帮手，报告各不超过 400 字，外加一次汇总（据步骤推断）。例：每条分支跑一次也负担得起。",
+   "superpowers": "一位帮手加几条 git 命令（据步骤推断）。例：便宜到每个任务之后都能跑。",
+   "impeccable": "两个帮手、一次代码扫描、一次浏览器核查、一份存档报告和一份分数历史（据步骤推断）。例：留给真正要紧的屏幕。"
+  },
+  "Output": {
+   "pstack": "一份报告：按 Act On、Consider、Noted、Dismissed 分类，外加一张模型共识分布图。它不改你的代码。例：「Act On：调用没有时限，4 个模型里 3 个提出。」",
+   "mattpocock": "一个规范区块和一个规格区块，原样保留，再各配一行摘要。例：「规范：3 条发现。规格：1 条发现，缺输入校验」。",
+   "superpowers": "先说优点，问题从重到轻排列，最后给结论：能上或不能上。例：「Important：没有加载条。可以继续。」",
+   "impeccable": "聊天里给分数表、头部问题和假用户的红旗；另有存档副本存入 .impeccable/critique/。例：分数历史 24、28、32（满分 40）。"
+  },
+  "Edge": {
+   "pstack": "两个以上模型各自独立发现的同一问题是最强信号。例：三个模型都标出同一个时序 bug，直接进 Act On。",
+   "mattpocock": "即使团队没写规则，它也固定检查 12 条经典的混乱代码征兆；团队自己的规则说了算。例：它说「疑似 Feature Envy」，但从不报硬错误。",
+   "superpowers": "评审者把因跑题而略过的内容写下来，没有东西会被无声吞掉。例：「已跳过：数据库变更时机，不在计划内」。",
+   "impeccable": "它评判观感、流程和易用性，扫描器标记已知的设计错误。它不会告诉你逻辑对不对。例：它抓得住看不清的灰字，抓不住算错的总价。"
+  }
+ },
+ "pick": {
+  "pstack": "多模型拆解",
+  "mattpocock": "规范与规格双查",
+  "superpowers": "快速新鲜视角检查",
+  "impeccable": "评审一个界面"
+ },
+ "bestWhy": "拿规格和规则双重检验代码",
+ "cases": [
+  {
+   "case": "大型高风险改动",
+   "winner": "pstack",
+   "why": "多个模型抓盲区"
+  },
+  {
+   "case": "对着工单提的 PR",
+   "winner": "mattpocock",
+   "why": "规格检查抓住做错或缺做的特性"
+  },
+  {
+   "case": "每个小任务之后",
+   "winner": "superpowers",
+   "why": "最便宜：一位全新评审者，两个 commit ID"
+  },
+  {
+   "case": "单人快速自检",
+   "winner": "superpowers",
+   "why": "一位评审者，零配置，零提问"
+  },
+  {
+   "case": "打磨 UI 屏幕",
+   "winner": "impeccable",
+   "why": "给易用性打分，核查真实页面"
+  }
+ ],
+ "sources": [
+  "pstack interrogate",
+  "mattpocock code-review",
+  "superpowers requesting-code-review",
+  "impeccable critique",
+  "pstack thermo-nuclear-code-quality-review (harsher structure-only sibling)",
+  "impeccable audit (accessibility and performance check)"
+ ]
+}

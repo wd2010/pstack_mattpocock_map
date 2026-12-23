@@ -1,0 +1,212 @@
+{
+ "to-spec": {
+  "trigger": "把敲定的计划写成 spec",
+  "when": [
+   "当追问**结束**而构建要跨多个会话 → [[to-spec]]",
+   "当你想要 tracker 上一份**成文的 spec** → [[to-spec]]",
+   "当 wayfinder 的地图==清晰==了 → [[to-spec]]"
+  ],
+  "whatItIs": "它把你们**已经谈定**的东西写成一份 spec。它不问新问题。",
+  "howItWorks": [
+   "它读仓库，并用你词汇表里的词",
+   "它挑出**测试接缝**（少可以只有一处），并和你确认",
+   "它按模板填写：问题、方案、用户故事、决策、测试、范围外",
+   "它把 spec 发布出去，打上 `ready-for-agent` 标签"
+  ],
+  "example": {
+   "situation": "你追问完了账单页的想法。",
+   "youType": "/to-spec",
+   "whatHappens": [
+    "它提出一处测试接缝。",
+    "你确认。",
+    "它把 spec 发到 tracker 上。"
+   ],
+   "youGet": "tracker 上一份 **spec issue**。"
+  },
+  "bts": [
+   [
+    "/to-spec",
+    "探索仓库",
+    "提出接缝",
+    "你确认",
+    "发布 spec"
+   ],
+   [
+    "spec",
+    "/to-tickets"
+   ]
+  ],
+  "sources": [
+   "to-spec SKILL.md",
+   "to-spec docs 页",
+   "ask-matt SKILL.md（主流程第 3 步）"
+  ]
+ },
+ "to-tickets": {
+  "trigger": "把计划切成薄 tickets",
+  "when": [
+   "当你有**spec 或计划**、需要拆成小活 → [[to-tickets]]",
+   "当工作必须切到**每片能单独上线** → [[to-tickets]]",
+   "当每件活都得==说清什么必须先完成== → [[to-tickets]]"
+  ],
+  "whatItIs": "它把一份计划切成**每片都端到端可用的小活**，而且每片都说清什么必须先完成。",
+  "howItWorks": [
+   "每张 ticket 纵切**所有层**，正好装进一个新鲜上下文",
+   "每张都写明**阻塞**它的 ticket",
+   "它把清单拿给你看，问你大小与顺序",
+   "在真实 tracker 上，阻塞关系变成原生链接；本地模式则一张 ticket 一个文件"
+  ],
+  "example": {
+   "situation": "账单 spec 很大。",
+   "youType": "/to-tickets",
+   "whatHappens": [
+    "它起草 6 张带阻塞关系的 ticket。",
+    "你把两张合并。",
+    "它发布它们。"
+   ],
+   "youGet": "一套**带阻塞边的 tickets**。"
+  },
+  "bts": [
+   [
+    "/to-tickets",
+    "起草纵切片",
+    "你批准",
+    "带阻塞边发布"
+   ],
+   [
+    "tickets",
+    "/implement 或 /implement-spec"
+   ]
+  ],
+  "sources": [
+   "to-tickets SKILL.md",
+   "to-tickets docs 页",
+   "ask-matt SKILL.md（主流程第 3 步）"
+  ]
+ },
+ "wayfinder": {
+  "trigger": "画出大决策地图，逐个敲定",
+  "when": [
+   "当工作**大到单个会话装不下** → [[wayfinder]]",
+   "当你还**看不清路**——从这里到完成要怎么走 → [[wayfinder]]",
+   "当它是==绿地项目或超大功能==，而不是常规变更 → [[wayfinder]]"
+  ],
+  "whatItIs": "它在 tracker 上画出一张**决策地图**，然后逐个清掉。它产出的是决策，不是代码。",
+  "howItWorks": [
+   "你先说出**目的地**",
+   "它建档**决策 ticket**：问题、原型、调研、任务",
+   "雾散一点，你就解决一个",
+   "地图清晰后它**交接给 /to-spec**，而不是 /implement"
+  ],
+  "example": {
+   "situation": "你要花几周把整个认证系统重建。",
+   "youType": "/wayfinder 把我们从 sessions 迁到 OAuth",
+   "whatHappens": [
+    "它写下目的地。",
+    "它建档 12 张决策 ticket。",
+    "你在之后几天里逐个解决。"
+   ],
+   "youGet": "一张**清完的决策地图**，随时可进 /to-spec。"
+  },
+  "bts": [
+   [
+    "/wayfinder",
+    "画地图",
+    "决策 ticket",
+    "逐个解决"
+   ],
+   [
+    "清晰的地图",
+    "/to-spec",
+    "/to-tickets"
+   ]
+  ],
+  "sources": [
+   "wayfinder SKILL.md",
+   "wayfinder docs 页",
+   "ask-matt SKILL.md（入口）"
+  ]
+ },
+ "triage": {
+  "trigger": "给 issue 打标签直到就绪",
+  "when": [
+   "当 **bug 报告堆积如山** → [[triage]]",
+   "当陌生人提交原始的功能请求 → [[triage]]",
+   "当你问==哪些对 agent 就绪了？== → [[triage]]"
+  ],
+  "whatItIs": "它把**原始 issue**用简单的标签一路流转，直到每张都对某个 agent 或某个人就绪。",
+  "howItWorks": [
+   "每张 issue 打一个**类别**（bug 或 enhancement）和一个**状态**",
+   "状态：needs-triage、needs-info、ready-for-agent、ready-for-human、wontfix",
+   "它核实论断，必要时追问你，然后写一份 agent 简报",
+   "不要整理 /to-tickets 产出的 tickets"
+  ],
+  "example": {
+   "situation": "周末涌进来 20 张新 issue。",
+   "youType": "/triage 让我看看需要我注意的",
+   "whatHappens": [
+    "它列出未打标、过期和等待中的 issue。",
+    "你选中 #42。",
+    "它核实这只 bug，并打上 ready-for-agent。"
+   ],
+   "youGet": "**打好标签的 issue**，附带 agent 就绪的简报。"
+  },
+  "bts": [
+   [
+    "/triage",
+    "列桶",
+    "核实",
+    "必要时追问",
+    "写 agent 简报",
+    "打标"
+   ],
+   [
+    "ready-for-agent",
+    "/implement"
+   ]
+  ],
+  "sources": [
+   "triage SKILL.md",
+   "triage docs 页",
+   "triage-labels 文档",
+   "ask-matt SKILL.md（入口）"
+  ]
+ },
+ "handoff": {
+  "trigger": "打包对话给下一个 agent",
+  "when": [
+   "当你换到**新工具、新文件夹或新的人** → [[handoff]]",
+   "当你在阶段中途**岔出一份副业** → [[handoff]]",
+   "当你想把 prototype 的经验==带回来== → [[handoff]]"
+  ],
+  "whatItIs": "它把对话打包成一份**短笔记**，让一个全新的 agent 能接上。",
+  "howItWorks": [
+   "它写到你的临时文件夹，不写进仓库",
+   "它为下一个 agent 列出**建议的 skills**",
+   "它指向 spec、issue 和 commit，而不是复制它们",
+   "它会隐去 secrets"
+  ],
+  "example": {
+   "situation": "你需要在一个新文件夹里做原型。",
+   "youType": "/handoff 把结算状态机当原型试一下",
+   "whatHappens": [
+    "它写一份带上下文和下一步 skills 的笔记。"
+   ],
+   "youGet": "一个在新会话里打开的**交接文件**。"
+  },
+  "bts": [
+   [
+    "/handoff",
+    "摘要",
+    "指向产物",
+    "抹去敏感信息",
+    "写临时文件"
+   ]
+  ],
+  "sources": [
+   "handoff SKILL.md",
+   "handoff docs 页",
+   "PHASE-BOUNDARIES.md"
+  ]
+ }
+}

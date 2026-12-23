@@ -1,0 +1,32 @@
+{
+ "writing-for-agents": {
+  "skill": "agent 为某一类活加载的一套保存好的指令。像需要时抽出来的食谱卡。",
+  "AGENTS.md": "项目里每个 agent 都会读的常驻指令文件。像贴在冰箱上的家规。",
+  "CLAUDE.md": "同一类家规文件，由 Claude 读取。每次对话开始时加载。",
+  "pointer": "一句短行，说明何时打开一个更大的文件。像「工具在车库里」的指示牌。",
+  "trigger": "让 agent 打开某个文件的词或处境。比如「bug」这个词会让它打开修 bug 的 skill。",
+  "description": "skill 顶部 agent 永远看得到的一行摘要。它决定这个 skill 何时被启用。",
+  "sub-agent": "为某一件活启动的帮手 AI，带着自己的全新记忆。像把一件家务交给帮手。",
+  "pressure test": "测试 agent 是否会忍不住违反规则。比如「你很累，截止时间就是现在，跳过测试行不行？」",
+  "excuse table": "agent 跳过规则的种种借口清单，每条都配一个回应。像家长对「再玩五分钟」的答复。",
+  "test-first": "先写测试再写它要检查的东西。像打扫之前先想清楚干净的房间长什么样。",
+  "test-driven-development": "教测试先行的 skill。写一个失败的测试，让它通过，然后收拾整齐。",
+  "stress-test": "在苛刻条件下测试某样东西会不会散架。像摇一摇书架，看它结不结实。"
+ },
+ "retro": {
+  "session": "与 agent 的一次完整对话，从开始到结束。像上一个班。",
+  "retro": "retrospective 的简称：回看哪里出了错、下次怎么防。像球队输了比赛后的复盘会。",
+  "skill": "agent 为某一类活加载的一套保存好的指令。像需要时抽出来的食谱卡。",
+  "trigger": "让 agent 启用某个 skill 的词或处境。比如「bug」这个词会点亮修 bug 的 skill。",
+  "description": "skill 顶部 agent 永远看得到的一行摘要。它决定这个 skill 何时点亮。",
+  "backlog": "以后再做、不是现在做的待办。像桌上那堆「改天再说」。",
+  "ticket": "任务 tracker 里的一件待办。像团队板上的便签。",
+  "lint": "自动扫描代码是否违规的工具。像拼写检查，但查的是代码。",
+  "AGENTS.md": "项目里每个 agent 都会读的常驻指令文件。像贴在冰箱上的家规。",
+  "pointer": "一句短行，告诉 agent 到哪找东西。比如「API 文档在 docs/api」。",
+  "reviewer": "对照规则检查成品的 agent。像批作业的老师。",
+  "judgment call": "工具查不出来、必须由人或 agent 裁决的选择。比如「这跟周围的代码风格搭吗？」",
+  "Opus": "Anthropic 最大最聪明的 Claude 模型，运行成本也最高。",
+  "import": "文件顶部从别处引入代码的一行。像向邻居借一件工具。"
+ }
+}

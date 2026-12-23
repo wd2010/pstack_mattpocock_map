@@ -1,0 +1,372 @@
+{
+ "ask-matt": {
+  "topic": "我该用哪个 skill？（前门）",
+  "aspects": {
+   "When": "何时使用",
+   "Strict": "严格度",
+   "Steps": "步骤",
+   "Asks you?": "是否询问你",
+   "Calls": "调用",
+   "Output": "产出",
+   "Cost": "成本",
+   "Edge": "独到之处"
+  },
+  "values": {
+   "When": {
+    "pstack": "你说 ==poteto==",
+    "mattpocock": "你==问==该用哪个 skill",
+    "superpowers": "==每场==对话的开头"
+   },
+   "Strict": {
+    "pstack": "点名==规则==、照抄步骤",
+    "mattpocock": "只给==建议==",
+    "superpowers": "有 ==1%== 可能？必须用"
+   },
+   "Steps": {
+    "pstack": "选==剧本==、列清单、交接",
+    "mattpocock": "先读、再==建议==路线",
+    "superpowers": "查、==宣布==、照办"
+   },
+   "Asks you?": {
+    "pstack": "==很少==，直接干",
+    "mattpocock": "==你==来选每一步",
+    "superpowers": "==先找技能==、再提问题"
+   },
+   "Calls": {
+    "pstack": "==一大堆==其他技能",
+    "mattpocock": "==零==、只报名字",
+    "superpowers": "==任何==合适的技能"
+   },
+   "Output": {
+    "pstack": "==整个==活儿都干完",
+    "mattpocock": "一张技能==地图==",
+    "superpowers": "技能==必然==被使用"
+   },
+   "Cost": {
+    "pstack": "==厚重==的指令",
+    "mattpocock": "不输入就==零==开销",
+    "superpowers": "==小==、每场对话都加载"
+   },
+   "Edge": {
+    "pstack": "剧本==派出==帮手",
+    "mattpocock": "只有==你==能启动它",
+    "superpowers": "内置==借口==清单"
+   }
+  },
+  "details": {
+   "When": {
+    "pstack": "你说「poteto」或输入 /poteto-mode 时启动，然后为这活儿挑一个剧本。例：「poteto，修一下这个 bug」。",
+    "mattpocock": "你忘了该用哪个 skill 时，输入 /ask-matt。例：「我有个模糊的想法。从哪开始？」",
+    "superpowers": "它在每场对话开始时加载，让 agent 回话之前先找技能。例：哪怕是随口一问，也要先过这一关。"
+   },
+   "Strict": {
+    "pstack": "它的回复必须点名自己遵循了哪些规则，并把剧本步骤一字不差抄进待办清单。例：「懒惰协议：我把改动控制在一个文件内」。",
+    "mattpocock": "它推荐之前会先读那个 skill，且从不强推步骤。例：它说「下一步试 /tdd」，决定权在你。",
+    "superpowers": "只要有 1% 的可能某个技能适用，agent 就必须用它。一份红旗清单列出了该无视的借口。例：「这个太简单了」就是其中之一。"
+   },
+   "Steps": {
+    "pstack": "它挑一个剧本，把步骤抄进待办清单，把编码交给子 agent。例：「修这个 bug」会打开 Bug fix 剧本。",
+    "mattpocock": "它打开自己点名的技能，然后为你指出穿过它们的一条路径。例：先想法，再 grill-with-docs，再 to-spec，再 implement。",
+    "superpowers": "它找一个合适的技能，宣布「用 X 来做 Y」，然后严格照办。例：「用 brainstorming 规划登录页」。"
+   },
+   "Asks you?": {
+    "pstack": "可回退的事它直接推进，只在冒险动作前停下。例：force-push、部署、删数据、给客户发消息之前它会暂停。",
+    "mattpocock": "它摆出选项、你来选，因为大部分被点名的 skill 都要你自己输入。例：你准备好了就输入 /to-spec。",
+    "superpowers": "问你任何事之前它先找技能，但你本人的指令永远优先。例：你说「这儿别用技能」，它就照办。"
+   },
+   "Calls": {
+    "pstack": "它能派活给 20 多个剧本加帮手技能。例：how、architect、interrogate 这些技能。",
+    "mattpocock": "它只报名字让你来输入，比如 /tdd 或 /code-review，自己不运行它们。例：它告诉你「/diagnosing-bugs」，由你来敲。",
+    "superpowers": "哪个技能合适就启动哪个。例：构建东西时用 brainstorming，修 bug 时用 systematic-debugging。"
+   },
+   "Output": {
+    "pstack": "agent 把整个剧本从头跑到尾，然后写一段简短回复。例：回复末尾附上它开的 PR 链接。",
+    "mattpocock": "一条穿越技能的书面路径，以及在哪里拐下主线。例：bug 走 /diagnosing-bugs。",
+    "superpowers": "用技能变成硬规则，每个任务都跟着一个技能走。例：修 bug 一律从调试技能开始。"
+   },
+   "Cost": {
+    "pstack": "主文件约 27KB、还指向更多文件，占据 agent 记忆的很大一块（据文件大小推测）。例：开工前先读约 10 页规则。",
+    "mattpocock": "agent 无法自行启动它，你不输入就什么都不加载。例：普通聊天为它付零成本。",
+    "superpowers": "文件很小，约 3KB，但每场对话开始都要读一遍。例：大约一页，一次不落。"
+   },
+   "Edge": {
+    "pstack": "每个剧本都会启动帮手子 agent 和评审者，每轮换新帮手。例：评审后的修复交给新帮手，不用旧帮手。",
+    "mattpocock": "只有人能运行它，它还教你在什么时候清空或缩减会话记忆。例：工单之间清一次，让每张工单从零开始。",
+    "superpowers": "一张借口表让 agent 无论如何先查技能。例：「这只是个简单问题」就在表上。"
+   }
+  },
+  "pick": {
+   "pstack": "单一入口的工作流",
+   "mattpocock": "给地图，你来选",
+   "superpowers": "每个任务强制用技能"
+  },
+  "bestWhy": "只是个向导，免费，主导权在你",
+  "cases": [
+   {
+    "case": "了解有哪些技能",
+    "winner": "mattpocock",
+    "why": "展示路径，每步你来选"
+   },
+   {
+    "case": "放手的长时自主构建",
+    "winner": "pstack",
+    "why": "剧本带着帮手把活儿全干完"
+   },
+   {
+    "case": "agent 总是跳过技能",
+    "winner": "superpowers",
+    "why": "每个任务强制先查技能"
+   },
+   {
+    "case": "小改动、最小开销",
+    "winner": "mattpocock",
+    "why": "你不开口它就零加载"
+   },
+   {
+    "case": "单人修 bug 并出 PR",
+    "winner": "pstack",
+    "why": "Bug fix 剧本以 PR 收尾"
+   }
+  ],
+  "sources": [
+   "pstack poteto-mode",
+   "mattpocock ask-matt",
+   "superpowers using-superpowers"
+  ]
+ },
+ "writing-for-agents": {
+  "topic": "为 agent 写技能与指令文件",
+  "aspects": {
+   "When": "何时使用",
+   "Strict": "严格度",
+   "Steps": "步骤",
+   "Calls": "调用",
+   "Cost": "成本",
+   "Best size": "适用规模",
+   "Output": "产出",
+   "Edge": "独到之处"
+  },
+  "values": {
+   "When": {
+    "mattpocock": "任何 ==agent== 指令文件",
+    "superpowers": "新建或==修改==技能时"
+   },
+   "Strict": {
+    "mattpocock": "磨尖==指针==措辞",
+    "superpowers": "没有==失败测试==就没有技能"
+   },
+   "Steps": {
+    "mattpocock": "==规则手册==，无步骤",
+    "superpowers": "测试、撰写、==压力测试==、封堵"
+   },
+   "Calls": {
+    "mattpocock": "一个==附加文件==",
+    "superpowers": "==帮手==与测试技能"
+   },
+   "Cost": {
+    "mattpocock": "==低==：读和改",
+    "superpowers": "==高==：要跑测试 agent"
+   },
+   "Best size": {
+    "mattpocock": "==常驻==的那几行要短",
+    "superpowers": "技能控制在 ==500 词内=="
+   },
+   "Output": {
+    "mattpocock": "更尖的==指针==、更短的文档",
+    "superpowers": "==受测==技能、借口表"
+   },
+   "Edge": {
+    "mattpocock": "每种==场景==只留一个触发词",
+    "superpowers": "description 只写==时机=="
+   }
+  },
+  "details": {
+   "When": {
+    "mattpocock": "凡是 agent 会读来获取指令的文件都适用：skills、AGENTS.md、CLAUDE.md。例：把你的 AGENTS.md 变短。",
+    "superpowers": "每次新建或修改技能、在分享之前使用。例：新增一个沉淀经验的技能。"
+   },
+   "Strict": {
+    "mattpocock": "指针里的措辞决定 agent 何时打开文件，所以先修措辞。例：关键词放最前：「Use when writing a PR」。",
+    "superpowers": "你必须先亲眼看到 agent 在没有该技能时失败，哪怕只是小改。先写技能文本再补测试的会被删掉。例：加一行？先测试，否则删。"
+   },
+   "Steps": {
+    "mattpocock": "没有固定的步骤顺序。它是一份关于指针、版式、清晰的「完成」判据、关键词和删减的规则清单。例：读到删减规则那一条，就顺手修剪文件。",
+    "superpowers": "先让 agent 在没有技能的情况下运行，写技能，在高压力场景里测试，再封堵找到的借口。它照搬测试先行的循环。例：agent 说「没时间测试」，你就加一行正面回应这个借口。"
+   },
+   "Calls": {
+    "mattpocock": "只针对技能的建议放在第二个文件 SKILL-MECHANICS.md 里。其他什么都不调用。例：它讲清谁能启动技能：你、agent，或两者。",
+    "superpowers": "它强制使用 test-driven-development 技能，并派帮手子 agent 做压力测试。例：帮手被告知「你只剩 5 分钟」，看它会不会偷懒跳过规则。"
+   },
+   "Cost": {
+    "mattpocock": "你读两个文件、动手改，不跑测试（据步骤推测）。例：修剪一个文件花几分钟。",
+    "superpowers": "每个技能都要先跑无技能版本，再用帮手 agent 做压力运行（据步骤推测）。例：几个帮手 agent，每个不止跑一次。"
+   },
+   "Best size": {
+    "mattpocock": "agent 每条回复都能看到的行，每个词都持续耗成本，所以下狠手砍。例：一行短句指向一份长文档。",
+    "superpowers": "入门技能控制在 150 词以下，常加载的技能 200 词以下，其余 500 词以下。例：一屏放得下的技能。"
+   },
+   "Output": {
+    "mattpocock": "重写的触发行和一份瘦身后的文件。例：两行同义的话合并成一行。",
+    "superpowers": "一份经过真实失败运行检验的技能，附常见借口的答案。例：「借口：没时间测试。回答：事后返工代价更高。」"
+   },
+   "Edge": {
+    "mattpocock": "指同一场景的词合并成一个，并且说「该做什么」，不说「别做什么」。例：写「写单行注释」，而不是「别写长注释」。",
+    "superpowers": "description 必须只说何时使用技能，绝不概括其步骤——agent 会照着摘要做而跳过正文。例：一句「任务之间要评审」的 description 让 agent 少做了一次评审。"
+   }
+  },
+  "pick": {
+   "mattpocock": "尖锐的触发指针",
+   "superpowers": "对失败做过检验"
+  },
+  "bestWhy": "指针短，记忆负担轻",
+  "cases": [
+   {
+    "case": "给臃肿的 AGENTS.md 瘦身",
+    "winner": "mattpocock",
+    "why": "砍掉死行，磨尖指针"
+   },
+   {
+    "case": "给团队发布技能",
+    "winner": "superpowers",
+    "why": "先对着失败运行检验过"
+   },
+   {
+    "case": "agent 总在躲开的技能",
+    "winner": "superpowers",
+    "why": "压力测试加借口表"
+   },
+   {
+    "case": "快速微调一处 description",
+    "winner": "mattpocock",
+    "why": "指针规则，无需测试环境"
+   },
+   {
+    "case": "清理过时的 CLAUDE.md",
+    "winner": "mattpocock",
+    "why": "删旧行，每条规则一个家"
+   }
+  ],
+  "sources": [
+   "mattpocock writing-for-agents",
+   "superpowers writing-skills"
+  ]
+ },
+ "retro": {
+  "topic": "从一场结束的会话里学东西",
+  "aspects": {
+   "When": "何时使用",
+   "Strict": "严格度",
+   "Steps": "步骤",
+   "Asks you?": "是否询问你",
+   "Calls": "调用",
+   "Output": "产出",
+   "Cost": "成本",
+   "Edge": "独到之处"
+  },
+  "values": {
+   "When": {
+    "pstack": "你说 ==reflect==",
+    "mattpocock": "会话==表现不佳==之后"
+   },
+   "Strict": {
+    "pstack": "经验先==核验==再分类",
+    "mattpocock": "重复的错误==上自动检查=="
+   },
+   "Steps": {
+    "pstack": "找日志、评审、==合并==、批准、应用",
+    "mattpocock": "读日志、扫描、==排序==建议"
+   },
+   "Asks you?": {
+    "pstack": "==要==，编辑前先批准",
+    "mattpocock": "==列==建议、你来定"
+   },
+   "Calls": {
+    "pstack": "==四个==帮手加技能构建器",
+    "mattpocock": "一份==写作指南==技能"
+   },
+   "Output": {
+    "pstack": "==技能修改==、待办工单",
+    "mattpocock": "排好序的==环境==修复"
+   },
+   "Cost": {
+    "pstack": "==高==：四个 Opus agent",
+    "mattpocock": "==低==：一个 agent 跑一遍"
+   },
+   "Edge": {
+    "pstack": "==跳过==一次性问题",
+    "mattpocock": "由评审者==强制执行==规则"
+   }
+  },
+  "details": {
+   "When": {
+    "pstack": "干完真实工作后说「reflect」运行。闲聊不适用，一次性问题不成教训。例：一场 agent 卡了两次的长构建之后。",
+    "mattpocock": "构建结束后你自己输入 /retro，尤其是糟糕的那场。例：agent 花了一个小时才找对文件。"
+   },
+   "Strict": {
+    "pstack": "由一个收尾帮手核验每条经验背后的证据并分类：Accepted、Rejected 或 Backlog。凡 lint 能强制执行的都移入 Backlog。例：「说完成前先跑测试」变成一条自动检查的待办。",
+    "mattpocock": "有固定模式的错误上自动检查，而不是再添一条书面规则。只有需要判断力的才写成规则。例：禁用的 import 上 lint 规则，不往 AGENTS.md 里加注。"
+   },
+   "Steps": {
+    "pstack": "它找到聊天日志，跑三位评审者，合并发现，等你批准，然后动手改技能。例：一次对技能触发词的一行修复。",
+    "mattpocock": "它读聊天日志，扫过七个领域，然后按严重程度从高到低列出建议。例：「找文件」「自动检查」这类领域。"
+   },
+   "Asks you?": {
+    "pstack": "它展示完整的 Accepted、Rejected、Backlog 清单并等你点头，因为技能改动影响此后每个 agent。Backlog 项单独归档。例：你说「只应用第 1 和第 3 项」。",
+    "mattpocock": "它只列建议、按严重度排序，自己什么都不改。例：你选定「加一条 lint 规则」，下一步自己动手。"
+   },
+   "Calls": {
+    "pstack": "三位评审者加一个合并笔记的帮手，更大的修改交给一个技能构建技能。例：整段新增内容交给技能构建技能。",
+    "mattpocock": "它先加载 writing-for-agents 指南，然后独立工作、不用帮手。例：按指南规则给新的 AGENTS.md 行措辞。"
+   },
+   "Output": {
+    "pstack": "对现有技能的真实修改、更好的触发 description，偶尔一条新技能。例：它重写一段 description，让技能下次能被触发。",
+    "mattpocock": "改的是 agent 的环境，不是代码。例：指向正确目录的指针、一条 lint 规则、一份更短的 AGENTS.md，或一条新评审规则。"
+   },
+   "Cost": {
+    "pstack": "默认四个帮手全跑在 Opus 上——最大的模型（成本为推测）。例：对一份长日志跑四次大模型。",
+    "mattpocock": "文本不派帮手，开销应当很小（据文本推测）。例：读一遍日志，回一份清单。"
+   },
+   "Edge": {
+    "pstack": "它只保留可能再发生的教训。例：改错字被无视；技能没被触发则保留。",
+    "mattpocock": "编码规则交给审查 agent——它空闲记忆最多——而不是写代码的 agent。例：禁用模式在评审时被抓住。"
+   }
+  },
+  "pick": {
+   "pstack": "经验变成技能修改",
+   "mattpocock": "修检查项、改 AGENTS.md"
+  },
+  "bestWhy": "把教训直接变成技能修改",
+  "cases": [
+   {
+    "case": "技能没能被触发",
+    "winner": "pstack",
+    "why": "直接重写技能 description"
+   },
+   {
+    "case": "缺 lint 检查、形同虚设",
+    "winner": "mattpocock",
+    "why": "建自动检查，而不是堆更多规则"
+   },
+   {
+    "case": "AGENTS.md 臃肿",
+    "winner": "mattpocock",
+    "why": "修剪指令文件、砍掉无用行"
+   },
+   {
+    "case": "团队用工单跟进改进",
+    "winner": "pstack",
+    "why": "自动归档 Backlog 项"
+   },
+   {
+    "case": "单人低成本的复盘",
+    "winner": "mattpocock",
+    "why": "一个 agent，没有批准环节"
+   }
+  ],
+  "sources": [
+   "pstack reflect",
+   "mattpocock retro",
+   "pstack correct (makes repeat mistakes impossible)"
+  ]
+ }
+}

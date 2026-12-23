@@ -1,0 +1,367 @@
+{
+ "implement": {
+  "trigger": "建 ticket，审查，提交",
+  "when": [
+   "当你有**spec 或 ticket**想要代码 → [[implement]]",
+   "当活小到**一个窗口装得下** → [[implement]]",
+   "当你想要==测试先行且经过审查==的产出 → [[implement]]"
+  ],
+  "whatItIs": "它**构建**一份 spec 或一张 ticket，然后审查并提交。",
+  "howItWorks": [
+   "它取回 ticket 并念出标题",
+   "它在预先约定的接缝处调用 **/tdd**",
+   "它频繁跑类型检查、频繁跑一个测试文件，整套测试跑一次",
+   "它调用 **/code-review**，然后提交到当前分支"
+  ],
+  "example": {
+   "situation": "Ticket #14：加上发票邮件。",
+   "youType": "/implement #14",
+   "whatHappens": [
+    "它读这张 ticket。",
+    "它驱动 /tdd，一次切一片。",
+    "它跑 /code-review 并提交。"
+   ],
+   "youGet": "一次**已提交、已审查的变更**。下一张 ticket 前先 /clear。"
+  },
+  "bts": [
+   [
+    "/implement",
+    "取 ticket",
+    "调用 /tdd",
+    "全套测试",
+    "调用 /code-review",
+    "提交"
+   ]
+  ],
+  "sources": [
+   "implement SKILL.md",
+   "implement docs 页",
+   "ask-matt SKILL.md（主流程第 3 步）"
+  ]
+ },
+ "implement-spec": {
+  "trigger": "带帮手建整份 spec",
+  "when": [
+   "当你想**一口气建完整份 spec** → [[implement-spec]]",
+   "当许多 ticket 可以**并行开跑** → [[implement-spec]]",
+   "当你宁愿==当包工头==而不是亲自驱动每张 ticket → [[implement-spec]]",
+   "当你正在**手动循环**、一次提示一张 ticket → [[implement-spec]]"
+  ],
+  "whatItIs": "它按正确顺序在自己的 tickets 上跑**帮手 agent**，在一条分支上建完整份计划。",
+  "howItWorks": [
+   "它把 tickets 读成一张**图**；就绪的那些是前沿",
+   "每个帮手在自己的 worktree 里干活，并调用 **/tdd**",
+   "一个 merger agent 把每片落到同一条集成分支上",
+   "最后它对整条分支跑 **/code-review** 并修掉发现的问题"
+  ],
+  "example": {
+   "situation": "Spec #87 被拆成 ticket #88 到 #97；有些互不依赖。",
+   "youType": "/implement-spec #87",
+   "whatHappens": [
+    "它画出哪些 ticket 在等谁。",
+    "就绪的并行开跑，各自在自己的 worktree 里。",
+    "完成的部分合入；新 ticket 解锁。",
+    "最后做一次审查。"
+   ],
+   "youGet": "一条**集成分支**（如果 tracker 需要的话，再带一个草稿 PR）。"
+  },
+  "bts": [
+   [
+    "/implement-spec",
+    "读图",
+    "每张 ticket 一个帮手（各跑 /tdd）",
+    "合入集成分支",
+    "/code-review",
+    "清理"
+   ]
+  ],
+  "sources": [
+   "implement-spec SKILL.md",
+   "implement-spec docs 页",
+   "ask-matt SKILL.md（主流程第 3 步）",
+   "Gary Chen：1.3 更新解读（YouTube，繁体中文）"
+  ]
+ },
+ "improve-codebase-architecture": {
+  "trigger": "找出可以变深的模块",
+  "when": [
+   "当你有**空闲时间**做保养 → [[improve-codebase-architecture]]",
+   "当一只 bug 暴露出**没有好的接缝** → [[improve-codebase-architecture]]",
+   "当代码让 agent==难以找路==时 → [[improve-codebase-architecture]]"
+  ],
+  "whatItIs": "一次**体检**：找出能让模块变深的位置，并以可视化报告呈现。",
+  "howItWorks": [
+   "它用你的词汇表和 ADR 探索代码",
+   "它生成一份候选清单的 **HTML 报告**",
+   "你挑一个，它就这个问题追问你",
+   "用 /codebase-design 来设计选中的那处"
+  ],
+  "example": {
+   "situation": "代码库越长越乱。",
+   "youType": "/improve-codebase-architecture",
+   "whatHappens": [
+    "它报告 5 个候选。",
+    "你选中订单模块。",
+    "它对设计发起追问。"
+   ],
+   "youGet": "一份 **HTML 报告**，外加一个可交给 /grill-with-docs 的想法。"
+  },
+  "bts": [
+   [
+    "/improve-codebase-architecture",
+    "探索",
+    "HTML 报告",
+    "你挑一个",
+    "追问循环"
+   ],
+   [
+    "选中的那处",
+    "/grill-with-docs"
+   ]
+  ],
+  "sources": [
+   "improve-codebase-architecture SKILL.md",
+   "improve-codebase-architecture docs 页",
+   "ask-matt SKILL.md（代码库健康）",
+   "README（#4）"
+  ]
+ },
+ "pr": {
+  "trigger": "写清晰的 PR 描述",
+  "when": [
+   "当 agent **要写一个 pull request** → [[pr]]",
+   "当审查者需要**快速看懂这次变更** → [[pr]]",
+   "当你想知道==这次合并风险多大== → [[pr]]"
+  ],
+  "whatItIs": "一份好 PR 正文的**形状**：一张小图景、前后对比证据，以及合并风险有多大。",
+  "howItWorks": [
+   "Summary：展示这次变更的最小视觉图",
+   "Evidence：前后对比；**截图**最好，其次测试运行或输出",
+   "Merge danger：能不能**回滚**（two-way door）还是不能（one-way），加上影响半径",
+   "agent 写 PR 时会自己伸手拿它"
+  ],
+  "example": {
+   "situation": "你完成了一处缓存变更，需要开 PR。",
+   "youType": "开一个 PR",
+   "whatHappens": [
+    "它画一棵调用树。",
+    "它附上前后的测试运行。",
+    "它标记为 two-way door。"
+   ],
+   "youGet": "一份**清晰的 PR 描述**。"
+  },
+  "bts": [
+   [
+    "写 PR",
+    "/pr 模板",
+    "Summary",
+    "Evidence",
+    "Merge Danger"
+   ]
+  ],
+  "sources": [
+   "pr SKILL.md",
+   "pr docs 页",
+   "ask-matt SKILL.md（主流程第 3 步）",
+   "Gary Chen：1.3 更新解读（YouTube，繁体中文）"
+  ]
+ },
+ "prototype": {
+  "trigger": "搭一次性程序验证想法",
+  "when": [
+   "当一个问题的答案**必须能跑起来看** → [[prototype]]",
+   "当你怀疑某个**状态模型手感对不对** → [[prototype]]",
+   "当你在问==这个 UI 该长什么样？== → [[prototype]]"
+  ],
+  "whatItIs": "**一次性程序**，快速回答一个设计问题。",
+  "howItWorks": [
+   "逻辑问题 → 一个双击就能打开的 **HTML 文件**",
+   "观感问题 → 一条路由上的好几个 **UI 变体**",
+   "不写测试、不做打磨，每一步之后都展示状态",
+   "留在 `prototype/<name>` 分支上作为证据"
+  ],
+  "example": {
+   "situation": "你不确定购物车折扣该怎么叠加。",
+   "youType": "/prototype 叠加的手感对吗？",
+   "whatHappens": [
+    "它建一个单文件 HTML demo。",
+    "你把各种情况点一遍。",
+    "它记下结论。"
+   ],
+   "youGet": "一份**结论**，外加留在分支上的原型。"
+  },
+  "bts": [
+   [
+    "/prototype",
+    "选逻辑或 UI 分支",
+    "搭一次性程序",
+    "你试它",
+    "把答案折回真实代码"
+   ]
+  ],
+  "sources": [
+   "prototype SKILL.md",
+   "prototype docs 页",
+   "ask-matt SKILL.md（主流程第 2 步）"
+  ]
+ },
+ "research": {
+  "trigger": "查带引用来源的答案",
+  "when": [
+   "当你需要**官方文档或源代码里的事实** → [[research]]",
+   "当你想在它阅读期间**继续干活** → [[research]]",
+   "当你想要一份==带引用的文件==喂给你的追问 → [[research]]"
+  ],
+  "whatItIs": "**后台阅读者**。它查证真实来源，留下一份带引用的 Markdown 文件。",
+  "howItWorks": [
+   "它启动一个**后台 agent**",
+   "agent 只读**一手来源**：文档、源代码、spec",
+   "它写一个文件，并为每条论断给出引用",
+   "你拿着这份文件进入 /grill-with-docs"
+  ],
+  "example": {
+   "situation": "你不确定一个支付 API 是怎么处理重试的。",
+   "youType": "/research Stripe 是怎么处理 webhook 重试的",
+   "whatHappens": [
+    "一个后台 agent 去读 Stripe 的文档。",
+    "它写出 `research/stripe-webhooks.md`，带上链接。"
+   ],
+   "youGet": "仓库里一份**带引用的 Markdown 文件**。"
+  },
+  "bts": [
+   [
+    "/research",
+    "后台 agent",
+    "读一手来源",
+    "写带引用的 .md"
+   ],
+   [
+    "带引用的 .md",
+    "/grill-with-docs"
+   ]
+  ],
+  "sources": [
+   "research SKILL.md",
+   "research docs 页",
+   "ask-matt SKILL.md（Standalone：/research）"
+  ]
+ },
+ "retro": {
+  "trigger": "复盘会话，改进配置",
+  "when": [
+   "当一次构建**跑偏了** → [[retro]]",
+   "当修复完成、你问==当初怎样能防住它？== → [[retro]]",
+   "当你想**改进 agent 的配置** → [[retro]]",
+   "当 AGENTS.md 被**一堆没用的规则撑爆** → [[retro]]"
+  ],
+  "whatItIs": "它回看一次会话，对**环境**而非代码提出改进建议。",
+  "howItWorks": [
+   "它读会话日志（默认当前这一个）",
+   "它检查 7 个领域：导航、自动化检查、编码规范、AGENTS.md 体积、工具经济、无效指令、信息获取",
+   "机械性错误 → 一条 **lint 规则、pre-commit 钩子或 CI 任务**；判断类问题 → CODING_STANDARDS.md",
+   "它把修复==呈现==给你，最严重的排前面；你挑哪些要应用"
+  ],
+  "example": {
+   "situation": "agent 花了 20 分钟找配置文件。",
+   "youType": "/retro",
+   "whatHappens": [
+    "它发现缺一个导航指针。",
+    "它提议加一行指针。"
+   ],
+   "youGet": "一份**排好序的配置改进清单**。"
+  },
+  "bts": [
+   [
+    "/retro",
+    "读会话",
+    "扫 7 个类别",
+    "排序后的建议"
+   ]
+  ],
+  "sources": [
+   "retro SKILL.md",
+   "retro docs 页",
+   "ask-matt SKILL.md（主流程第 4 步）",
+   "Gary Chen：1.3 更新解读（YouTube，繁体中文）"
+  ]
+ },
+ "setup-matt-pocock-skills": {
+  "trigger": "告诉 skills 文档放在哪",
+  "when": [
+   "当你把**这个包装进一个新仓库** → [[setup-matt-pocock-skills]]",
+   "当你想**换 issue tracker** → [[setup-matt-pocock-skills]]",
+   "当某个 skill 因为没有 tracker 而说==「跑 setup」== → [[setup-matt-pocock-skills]]"
+  ],
+  "whatItIs": "一次性的**安装设置**。它告诉其他 skills 你的 tickets、标签和文档在哪。",
+  "howItWorks": [
+   "它问你在用哪个 **issue tracker**：GitHub、GitLab、本地文件，还是自建的",
+   "它问你在 ticket 上打什么**标签**（仅当装了 triage 才会问）",
+   "它问**领域文档**放哪：一个 context 还是多个",
+   "它把笔记写进 `docs/agents/*.md`，并在你的 agent 文件里放一个短指针"
+  ],
+  "example": {
+   "situation": "全新仓库，你刚装好这个包。",
+   "youType": "/setup-matt-pocock-skills",
+   "whatHappens": [
+    "它问 GitHub 还是本地文件。",
+    "它问你的标签名。",
+    "它把答案记下来。"
+   ],
+   "youGet": "`docs/agents/issue-tracker.md`、`domain.md` 和 `triage-labels.md`，其他 skills 会读它们。"
+  },
+  "bts": [
+   [
+    "/setup-matt-pocock-skills",
+    "问 tracker",
+    "问标签",
+    "问文档布局",
+    "写 docs/agents/*.md"
+   ]
+  ],
+  "sources": [
+   "setup-matt-pocock-skills SKILL.md",
+   "setup-matt-pocock-skills docs 页",
+   "README（第 2 步）"
+  ]
+ },
+ "tdd": {
+  "trigger": "先写会失败的测试",
+  "when": [
+   "当你**测试先行**地建一个功能或修一个 bug → [[tdd]]",
+   "当你说出==红-绿-重构== → [[tdd]]",
+   "当你只想在**事先约好的位置**放测试 → [[tdd]]"
+  ],
+  "whatItIs": "**测试先行的规则**：先写一个会失败的测试，再写刚好能通过的代码，一次一小片。",
+  "howItWorks": [
+   "写任何测试之前先和你敲定**接缝**",
+   "先红后绿；绝不预先写完所有测试",
+   "避免绑死内部实现、或把代码的算术重复一遍的测试",
+   "清理属于审查环节，不属于这个循环"
+  ],
+  "example": {
+   "situation": "给结算加一条折扣规则。",
+   "youType": "/tdd 满 100 元触发折扣",
+   "whatHappens": [
+    "它提出结算的接缝。",
+    "它写一个会失败的测试。",
+    "它让它通过，然后下一片。"
+   ],
+   "youGet": "带着**经得起重构的测试**的代码。"
+  },
+  "bts": [
+   [
+    "/tdd",
+    "敲定接缝",
+    "红的测试",
+    "绿的代码",
+    "下一片"
+   ]
+  ],
+  "sources": [
+   "tdd SKILL.md",
+   "tdd docs 页",
+   "README（#3）",
+   "tests.md"
+  ]
+ }
+}

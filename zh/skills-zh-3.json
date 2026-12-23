@@ -1,0 +1,602 @@
+{
+ "principle-laziness-protocol": {
+  "trigger": "先删再改，改动最小化",
+  "when": [
+   "你在**重构**、估算 diff 大小，或==忍不住想加层==时。→ 应用 [[principle-laziness-protocol]]"
+  ],
+  "whatItIs": "**先删。**做能解决问题的==最小改动==。",
+  "howItWorks": [
+   "先找可以删的东西，再考虑新增",
+   "做出能解决问题的最小 diff",
+   "对任何要把新开关穿透多层代码的方案保持怀疑"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-laziness-protocol SKILL.md（Cursor pstack）",
+   "principle-laziness-protocol SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-subtract-before-you-add": {
+  "trigger": "先移除死重再增量",
+  "when": [
+   "你计划一次**新增、重构或重写**。→ 应用 [[principle-subtract-before-you-add]]"
+  ],
+  "whatItIs": "**先移除死重**，再在==更简洁的地基==上构建。",
+  "howItWorks": [
+   "新增之前先删死代码",
+   "为实际被使用的路径设计，而不是没人踩过的边界情况",
+   "没有新内容的引用一律删除"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-subtract-before-you-add SKILL.md（Cursor pstack）",
+   "principle-subtract-before-you-add SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-minimize-reader-load": {
+  "trigger": "削减读者要追溯的内容",
+  "when": [
+   "审查或梳理代码时**很难顺着读下去**。→ 应用 [[principle-minimize-reader-load]]"
+  ],
+  "whatItIs": "用==读者需要追溯并记住多少东西==来评判代码。",
+  "howItWorks": [
+   "把只有一个调用方的包装函数内联",
+   "收窄状态的作用域（局部变量 > 字段 > 全局）",
+   "测试：新人能不能在 30 秒内回答\"X 是从哪来的\""
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-minimize-reader-load SKILL.md（Cursor pstack）",
+   "principle-minimize-reader-load SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-outcome-oriented-execution": {
+  "trigger": "瞄准最终设计执行",
+  "when": [
+   "一次**有明确阶段的计划内重写或迁移**。→ 应用 [[principle-outcome-oriented-execution]]"
+  ],
+  "whatItIs": "瞄准==最终设计==执行，而不是追求中间状态的平滑。",
+  "howItWorks": [
+   "只在有计划、有范围、可回退的前提下故意打破东西",
+   "跳过一次性的兼容代码",
+   "在计划的终点跑完整的检查"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-outcome-oriented-execution SKILL.md（Cursor pstack）",
+   "principle-outcome-oriented-execution SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-migrate-callers-then-delete-legacy-apis": {
+  "trigger": "迁移调用方后删除旧 API",
+  "when": [
+   "你在**新增内部 API**，而旧调用方还在。→ 应用 [[principle-migrate-callers-then-delete-legacy-apis]]"
+  ],
+  "whatItIs": "**迁移每一个调用方**，并在==同一次改动里删除旧 API==。",
+  "howItWorks": [
+   "盘点调用方并迁移它们",
+   "适配器只在限时内保留",
+   "把测试更新到新契约"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-migrate-callers-then-delete-legacy-apis SKILL.md（Cursor pstack）",
+   "principle-migrate-callers-then-delete-legacy-apis SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-foundational-thinking": {
+  "trigger": "先把数据形态定对",
+  "when": [
+   "在你**写逻辑之前**：选类型、做初始化，或在多个执行者之间共享状态。→ 应用 [[principle-foundational-thinking]]"
+  ],
+  "whatItIs": "在写逻辑==之前==，先把**数据形态**和基础设置定对。",
+  "howItWorks": [
+   "先定义核心类型",
+   "先做共享基础（CI、测试基建、类型），再做功能",
+   "在执行者之间共享状态前，先问：如果另一方改了它会怎样"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-foundational-thinking SKILL.md（Cursor pstack）",
+   "principle-foundational-thinking SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-redesign-from-first-principles": {
+  "trigger": "按第一性原理重构",
+  "when": [
+   "你给现有设计**加一条新需求**。→ 应用 [[principle-redesign-from-first-principles]]"
+  ],
+  "whatItIs": "按新需求==从第一天就在==的状态来重新设计。",
+  "howItWorks": [
+   "读所有受影响的文件",
+   "问自己：如果从零开始，你会怎么建",
+   "更新每一处引用：类型、文档、示例"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-redesign-from-first-principles SKILL.md（Cursor pstack）",
+   "principle-redesign-from-first-principles SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-attack-the-premise": {
+  "trigger": "质疑共享的前提",
+  "when": [
+   "**两个修复**共享同一条假设，而且都失败了。→ 应用 [[principle-attack-the-premise]]"
+  ],
+  "whatItIs": "别再修了。==质疑那条共享的假设==。",
+  "howItWorks": [
+   "用一句话写下共享的前提",
+   "用一个可重复运行的脚本统计哪些执行者握有不平衡",
+   "消除不对称本身，而不是补偿它"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-attack-the-premise SKILL.md（Cursor pstack）",
+   "principle-attack-the-premise SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-experience-first": {
+  "trigger": "优先用户愉悦感",
+  "when": [
+   "你在权衡**产品、UX 或范围**。→ 应用 [[principle-experience-first]]"
+  ],
+  "whatItIs": "当好做和**用户愉悦**打架时，==选愉悦==。",
+  "howItWorks": [
+   "为每个功能和选项给出理由",
+   "少发布一些，但打磨到位",
+   "\"用户\"也可以是导入你库的同事"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-experience-first SKILL.md（Cursor pstack）",
+   "principle-experience-first SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-exhaust-the-design-space": {
+  "trigger": "对比 2-3 个真实备选方案",
+  "when": [
+   "一个**没有先例的新想法或设计**。→ 应用 [[principle-exhaust-the-design-space]]"
+  ],
+  "whatItIs": "做出 **2-3 个真实备选方案**，然后==并排比较==。",
+  "howItWorks": [
+   "做出互相竞争的原型或草图",
+   "并排比较它们",
+   "只有一条可行路径的机械性工作可以跳过"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-exhaust-the-design-space SKILL.md（Cursor pstack）",
+   "principle-exhaust-the-design-space SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-model-the-domain": {
+  "trigger": "把规则写进数据结构",
+  "when": [
+   "你在写**有状态的代码**，或满是 if 语句和重复假设的代码。→ 应用 [[principle-model-the-domain]]"
+  ],
+  "whatItIs": "把真实规则放进==数据结构==，而不是散落的 if。",
+  "howItWorks": [
+   "用状态机、带类型的模型、注册表或 reducer",
+   "在初写时就选定结构，而不是留到以后的重构",
+   "按知识组织模块，而不是按执行顺序"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-model-the-domain SKILL.md（Cursor pstack）",
+   "principle-model-the-domain SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-boundary-discipline": {
+  "trigger": "只在边界做校验",
+  "when": [
+   "你在接线**校验、错误处理或框架适配器**。→ 应用 [[principle-boundary-discipline]]"
+  ],
+  "whatItIs": "**在边界检查。**系统内部==信任类型==。",
+  "howItWorks": [
+   "在边界检查参数、配置和 API",
+   "系统内部不做重复校验",
+   "业务逻辑放在纯函数里，框架接线保持薄"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-boundary-discipline SKILL.md（Cursor pstack）",
+   "principle-boundary-discipline SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-type-system-discipline": {
+  "trigger": "用类型禁止不可能状态",
+  "when": [
+   "你在带类型的语言里**设计类型或函数签名**。→ 应用 [[principle-type-system-discipline]]"
+  ],
+  "whatItIs": "让编译器==拒绝不可能的状态==。",
+  "howItWorks": [
+   "用和类型，而不是一堆可选字段",
+   "给 ID 等语义原语加品牌类型",
+   "外部数据只解析一次；避免类型断言"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-type-system-discipline SKILL.md（Cursor pstack）",
+   "principle-type-system-discipline SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-make-operations-idempotent": {
+  "trigger": "重跑必须得到同状态",
+  "when": [
+   "命令或循环可能遇到**崩溃和重试**。→ 应用 [[principle-make-operations-idempotent]]"
+  ],
+  "whatItIs": "重跑一次或崩溃后再跑，都必须到达==同一个最终状态==。",
+  "howItWorks": [
+   "自问：如果跑两次，或中途崩了会怎样",
+   "启动时扫描并清理过期状态",
+   "使用自愈式锁"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-make-operations-idempotent SKILL.md（Cursor pstack）",
+   "principle-make-operations-idempotent SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-separate-before-serializing-shared-state": {
+  "trigger": "给每个角色独立状态",
+  "when": [
+   "**多个执行者**可能写同一个文件、分支或键。→ 应用 [[principle-separate-before-serializing-shared-state]]"
+  ],
+  "whatItIs": "先**给每个执行者各自的东西**，再考虑==加锁==。",
+  "howItWorks": [
+   "列出共享的可变状态",
+   "默认做法：分开文件、键或分支",
+   "只有当一个共享目标确实是规则时才用锁"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-separate-before-serializing-shared-state SKILL.md（Cursor pstack）",
+   "principle-separate-before-serializing-shared-state SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-prove-it-works": {
+  "trigger": "验证真实的东西",
+  "when": [
+   "**任务完成后**、你说\"做完\"之前。→ 应用 [[principle-prove-it-works]]"
+  ],
+  "whatItIs": "检查==真实的东西==，不要拿\"能编译\"这种替身充数。",
+  "howItWorks": [
+   "读取真实的值，而不是派生出来的值",
+   "如果一个检查失败了，先怀疑检查本身",
+   "优先用可重复运行的脚本作为证据"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-prove-it-works SKILL.md（Cursor pstack）",
+   "principle-prove-it-works SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-fix-root-causes": {
+  "trigger": "修根因而非症状",
+  "when": [
+   "你在**调试**。→ 应用 [[principle-fix-root-causes]]"
+  ],
+  "whatItIs": "顺着问题追到它的==根因==。不要给症状打补丁。",
+  "howItWorks": [
+   "先复现",
+   "连续追问为什么；不要用加护栏的方式让崩溃闭嘴",
+   "用 grep 搜同样的模式是否出现在别处"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-fix-root-causes SKILL.md（Cursor pstack）",
+   "principle-fix-root-causes SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-sequence-verifiable-units": {
+  "trigger": "以可验证的小步推进",
+  "when": [
+   "**多步工作**，或你堆叠提交和 PR 的方式。→ 应用 [[principle-sequence-verifiable-units]]"
+  ],
+  "whatItIs": "以**小单元**推进，每个单元都以==一次检查收尾==。",
+  "howItWorks": [
+   "验证完上一个单元再开始下一个",
+   "先 rebase 到干净的 trunk",
+   "按让故事自证的顺序堆叠提交（先失败测试，后修复）"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-sequence-verifiable-units SKILL.md（Cursor pstack）",
+   "principle-sequence-verifiable-units SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-test-behavior-not-implementation": {
+  "trigger": "测行为而非实现",
+  "when": [
+   "你**编写、修改或维护一个测试**。→ 应用 [[principle-test-behavior-not-implementation]]"
+  ],
+  "whatItIs": "测试应该**像用户一样调用代码**，并检查==确切的输出==。",
+  "howItWorks": [
+   "删掉那种所有函数返回 undefined 也能通过的测试",
+   "断言字面量的期望值",
+   "对 mock，断言它收到的 payload"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-test-behavior-not-implementation SKILL.md（Cursor pstack）",
+   "principle-test-behavior-not-implementation SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-explain-the-number": {
+  "trigger": "找出限制数值的因素",
+  "when": [
+   "在你**信任或报告一个测量数字**之前：速度、延迟、eval 分数。→ 应用 [[principle-explain-the-number]]"
+  ],
+  "whatItIs": "先找出==限制这个数字的因素==，再决定相信它。",
+  "howItWorks": [
+   "用 profile 回答\"为什么不翻倍？\"",
+   "排除错误、缓存或跳过的工作、未调优的一侧",
+   "把运行次数、波动范围和瓶颈因素与数字放在一起"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-explain-the-number SKILL.md（Cursor pstack）",
+   "principle-explain-the-number SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-build-the-lever": {
+  "trigger": "造能干活的工具",
+  "when": [
+   "任何**非平凡的工作**，不只是批量任务。→ 应用 [[principle-build-the-lever]]"
+  ],
+  "whatItIs": "造出那个能干活或能证明结果的==工具或脚本==。",
+  "howItWorks": [
+   "先手工做一个单元，然后写工具，并与手工版本做 diff",
+   "能写脚本就别扇出一堆 agent",
+   "如果你引用了这条原则，diff 里必须包含那个工具"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-build-the-lever SKILL.md（Cursor pstack）",
+   "principle-build-the-lever SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-guard-the-context-window": {
+  "trigger": "把上下文花在刀刃上",
+  "when": [
+   "会话**快满了**：大输出、长文件、反复读取。→ 应用 [[principle-guard-the-context-window]]"
+  ],
+  "whatItIs": "上下文是有限的。==把它花在要紧的事上==。",
+  "howItWorks": [
+   "把大输出交给子 agent",
+   "把摘要留在主会话里",
+   "限制每个阶段的文件数量"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-guard-the-context-window SKILL.md（Cursor pstack）",
+   "principle-guard-the-context-window SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-never-block-on-the-human": {
+  "trigger": "先行动，人后修正",
+  "when": [
+   "在可以撤销的工作上，你想问\"**该不该做 X？**\"。→ 应用 [[principle-never-block-on-the-human]]"
+  ],
+  "whatItIs": "可撤销的工作，==先行动==。让人事后修正。",
+  "howItWorks": [
+   "先推进，再汇报",
+   "只在不可逆的动作前才提问",
+   "产品方向仍然由人决定"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-never-block-on-the-human SKILL.md（Cursor pstack）",
+   "principle-never-block-on-the-human SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ },
+ "principle-encode-lessons-in-structure": {
+  "trigger": "把经验编码进结构",
+  "when": [
+   "你**第二次写下同一条指令**。→ 应用 [[principle-encode-lessons-in-structure]]"
+  ],
+  "whatItIs": "第二次的时候，==把规则变成一个检查==。",
+  "howItWorks": [
+   "优先用类型、lint、元数据开关、运行时检查或脚本",
+   "选可用的最强机制",
+   "只有需要判断的事才留在文字里"
+  ],
+  "bts": [
+   [
+    "在回复里点名",
+    "agent 读取完整原则",
+    "应用它",
+    "说明它改变了哪个决策"
+   ]
+  ],
+  "sources": [
+   "principle-encode-lessons-in-structure SKILL.md（Cursor pstack）",
+   "principle-encode-lessons-in-structure SKILL.md（pstack-claude 移植版）",
+   "指南第 8 章：用原则名引导（L1-27）"
+  ]
+ }
+}

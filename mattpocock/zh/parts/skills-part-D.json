@@ -1,0 +1,197 @@
+{
+ "prototype": {
+  "trigger": "搭一次性程序验证想法",
+  "when": [
+   "当一个问题的答案**必须能跑起来看** → [[prototype]]",
+   "当你怀疑某个**状态模型手感对不对** → [[prototype]]",
+   "当你在问==这个 UI 该长什么样？== → [[prototype]]"
+  ],
+  "whatItIs": "**一次性程序**，快速回答一个设计问题。",
+  "howItWorks": [
+   "逻辑问题 → 一个双击就能打开的 **HTML 文件**",
+   "观感问题 → 一条路由上的好几个 **UI 变体**",
+   "不写测试、不做打磨，每一步之后都展示状态",
+   "留在 `prototype/<name>` 分支上作为证据"
+  ],
+  "example": {
+   "situation": "你不确定购物车折扣该怎么叠加。",
+   "youType": "/prototype 叠加的手感对吗？",
+   "whatHappens": [
+    "它建一个单文件 HTML demo。",
+    "你把各种情况点一遍。",
+    "它记下结论。"
+   ],
+   "youGet": "一份**结论**，外加留在分支上的原型。"
+  },
+  "bts": [
+   [
+    "/prototype",
+    "选逻辑或 UI 分支",
+    "搭一次性程序",
+    "你试它",
+    "把答案折回真实代码"
+   ]
+  ],
+  "sources": [
+   "prototype SKILL.md",
+   "prototype docs 页",
+   "ask-matt SKILL.md（主流程第 2 步）"
+  ]
+ },
+ "domain-modeling": {
+  "trigger": "保持词汇表与决策整洁",
+  "when": [
+   "当一个**词有两个含义** → [[domain-modeling]]",
+   "当你写 `GLOSSARY.md` 或 ADR → [[domain-modeling]]",
+   "当你要==记下一个难以撤销的决策== → [[domain-modeling]]"
+  ],
+  "whatItIs": "它把项目的**词汇**保存在词汇表和简短决策笔记里，保持干净。",
+  "howItWorks": [
+   "它挑战含糊术语，并发明边界案例",
+   "它立刻把术语写进 `GLOSSARY.md`",
+   "它把大决策记成 `docs/adr/` 里的 ADR",
+   "/grill-with-docs 驱动它"
+  ],
+  "example": {
+   "situation": "「Account」同时指用户、账单和登录。",
+   "youType": "/domain-modeling 把 account 这个词拆开",
+   "whatHappens": [
+    "它列出三个含义。",
+    "你给它们命名。",
+    "它更新词汇表。"
+   ],
+   "youGet": "一份**更干净的词汇表**和 ADR。"
+  },
+  "bts": [
+   [
+    "含糊术语",
+    "/domain-modeling",
+    "挑战",
+    "更新 GLOSSARY.md 或 ADR"
+   ]
+  ],
+  "sources": [
+   "domain-modeling SKILL.md",
+   "domain-modeling docs 页",
+   "ask-matt SKILL.md（词汇是底座）"
+  ]
+ },
+ "codebase-design": {
+  "trigger": "设计小接口深模块",
+  "when": [
+   "当你在设计一个**模块的接口** → [[codebase-design]]",
+   "当你在决定**代码各部分在哪里接合** → [[codebase-design]]",
+   "当代码必须**更好测、更好找路** → [[codebase-design]]"
+  ],
+  "whatItIs": "**设计代码的共享词汇**：把大量行为藏进一扇小而简单的门后。",
+  "howItWorks": [
+   "它给出名词：module、interface、depth、seam、adapter、leverage、locality",
+   "/tdd 与 /improve-codebase-architecture 用同一套词",
+   "当问题是形态而不是流程时用它"
+  ],
+  "example": {
+   "situation": "一个模块有 12 个公开函数。",
+   "youType": "/codebase-design 这个模块够深吗？",
+   "whatHappens": [
+    "它点名接口和它的深度。",
+    "它建议一处接缝。"
+   ],
+   "youGet": "一个**更清晰的模块形态**。"
+  },
+  "bts": [
+   [
+    "设计问题",
+    "/codebase-design",
+    "点名 module、interface、seam"
+   ]
+  ],
+  "sources": [
+   "codebase-design SKILL.md",
+   "codebase-design docs 页",
+   "ask-matt SKILL.md（词汇是底座）"
+  ]
+ },
+ "implement": {
+  "trigger": "建 ticket，审查，提交",
+  "when": [
+   "当你有**spec 或 ticket**想要代码 → [[implement]]",
+   "当活小到**一个窗口装得下** → [[implement]]",
+   "当你想要==测试先行且经过审查==的产出 → [[implement]]"
+  ],
+  "whatItIs": "它**构建**一份 spec 或一张 ticket，然后审查并提交。",
+  "howItWorks": [
+   "它取回 ticket 并念出标题",
+   "它在预先约定的接缝处调用 **/tdd**",
+   "它频繁跑类型检查、频繁跑一个测试文件，整套测试跑一次",
+   "它调用 **/code-review**，然后提交到当前分支"
+  ],
+  "example": {
+   "situation": "Ticket #14：加上发票邮件。",
+   "youType": "/implement #14",
+   "whatHappens": [
+    "它读这张 ticket。",
+    "它驱动 /tdd，一次切一片。",
+    "它跑 /code-review 并提交。"
+   ],
+   "youGet": "一次**已提交、已审查的变更**。下一张 ticket 前先 /clear。"
+  },
+  "bts": [
+   [
+    "/implement",
+    "取 ticket",
+    "调用 /tdd",
+    "全套测试",
+    "调用 /code-review",
+    "提交"
+   ]
+  ],
+  "sources": [
+   "implement SKILL.md",
+   "implement docs 页",
+   "ask-matt SKILL.md（主流程第 3 步）"
+  ]
+ },
+ "implement-spec": {
+  "trigger": "带帮手建整份 spec",
+  "when": [
+   "当你想**一口气建完整份 spec** → [[implement-spec]]",
+   "当许多 ticket 可以**并行开跑** → [[implement-spec]]",
+   "当你宁愿==当包工头==而不是亲自驱动每张 ticket → [[implement-spec]]",
+   "当你正在**手动循环**、一次提示一张 ticket → [[implement-spec]]"
+  ],
+  "whatItIs": "它按正确顺序在自己的 tickets 上跑**帮手 agent**，在一条分支上建完整份计划。",
+  "howItWorks": [
+   "它把 tickets 读成一张**图**；就绪的那些是前沿",
+   "每个帮手在自己的 worktree 里干活，并调用 **/tdd**",
+   "一个 merger agent 把每片落到同一条集成分支上",
+   "最后它对整条分支跑 **/code-review** 并修掉发现的问题"
+  ],
+  "example": {
+   "situation": "Spec #87 被拆成 ticket #88 到 #97；有些互不依赖。",
+   "youType": "/implement-spec #87",
+   "whatHappens": [
+    "它画出哪些 ticket 在等谁。",
+    "就绪的并行开跑，各自在自己的 worktree 里。",
+    "完成的部分合入；新 ticket 解锁。",
+    "最后做一次审查。"
+   ],
+   "youGet": "一条**集成分支**（如果 tracker 需要的话，再带一个草稿 PR）。"
+  },
+  "bts": [
+   [
+    "/implement-spec",
+    "读图",
+    "每张 ticket 一个帮手（各跑 /tdd）",
+    "合入集成分支",
+    "/code-review",
+    "清理"
+   ]
+  ],
+  "sources": [
+   "implement-spec SKILL.md",
+   "implement-spec docs 页",
+   "ask-matt SKILL.md（主流程第 3 步）",
+   "Gary Chen：1.3 更新解读（YouTube，繁体中文）"
+  ]
+ }
+}

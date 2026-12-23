@@ -1,0 +1,196 @@
+{
+ "teach": {
+  "trigger": "就一个主题给你当家教",
+  "when": [
+   "当你想**学透一个概念**，跨好几天 → [[teach]]",
+   "当你想要一个**有状态**的学习文件夹 → [[teach]]",
+   "当你靠==动手做==而不是阅读来学习 → [[teach]]"
+  ],
+  "whatItIs": "**家教**。它把当前文件夹当你的学习工作区，并记住你学到哪了。",
+  "howItWorks": [
+   "它把课程状态保存在文件夹里",
+   "每个会话从上次停的地方继续",
+   "继续之前先检查你理解了没有"
+  ],
+  "example": {
+   "situation": "你想认真学 Rust 的所有权。",
+   "youType": "/teach Rust 所有权",
+   "whatHappens": [
+    "它在文件夹里开一个工作区。",
+    "它教一点，然后检查你。",
+    "下一个会话它接着来。"
+   ],
+   "youGet": "一个**学习文件夹**，进度随时可续。"
+  },
+  "bts": [
+   [
+    "/teach",
+    "读工作区状态",
+    "教一步",
+    "检查理解",
+    "保存状态"
+   ]
+  ],
+  "sources": [
+   "teach SKILL.md",
+   "teach docs 页"
+  ]
+ },
+ "writing-for-agents": {
+  "trigger": "写 agent 能读懂的文档",
+  "when": [
+   "当你**写或改一个 skill** → [[writing-for-agents]]",
+   "当你改 **AGENTS.md 或 CLAUDE.md** → [[writing-for-agents]]",
+   "当 agent 因为==另一个文件指向它==而去读一篇文档 → [[writing-for-agents]]"
+  ],
+  "whatItIs": "一份写给「agent 会读的东西」的**风格指南**。",
+  "howItWorks": [
+   "它是 model-invoked，写 agent 文档时 agent 会自己加载它",
+   "它规定了什么放进常驻加载的文件，什么改为指向别的文件",
+   "/retro 也会用到它"
+  ],
+  "example": {
+   "situation": "你的 AGENTS.md 长到了 600 行。",
+   "youType": "edit our AGENTS.md",
+   "whatHappens": [
+    "agent 加载这份指南。",
+    "它把细节挪进被指向的文档里。"
+   ],
+   "youGet": "一份**更短更清晰**的 agent 文件。"
+  },
+  "bts": [
+   [
+    "写 agent 文档",
+    "writing-for-agents",
+    "应用风格规则"
+   ]
+  ],
+  "sources": [
+   "writing-for-agents SKILL.md",
+   "writing-for-agents docs 页"
+  ]
+ },
+ "research": {
+  "trigger": "查带引用来源的答案",
+  "when": [
+   "当你需要**官方文档或源代码里的事实** → [[research]]",
+   "当你想在它阅读期间**继续干活** → [[research]]",
+   "当你想要一份==带引用的文件==喂给你的追问 → [[research]]"
+  ],
+  "whatItIs": "**后台阅读者**。它查证真实来源，留下一份带引用的 Markdown 文件。",
+  "howItWorks": [
+   "它启动一个**后台 agent**",
+   "agent 只读**一手来源**：文档、源代码、spec",
+   "它写一个文件，并为每条论断给出引用",
+   "你拿着这份文件进入 /grill-with-docs"
+  ],
+  "example": {
+   "situation": "你不确定一个支付 API 是怎么处理重试的。",
+   "youType": "/research Stripe 是怎么处理 webhook 重试的",
+   "whatHappens": [
+    "一个后台 agent 去读 Stripe 的文档。",
+    "它写出 `research/stripe-webhooks.md`，带上链接。"
+   ],
+   "youGet": "仓库里一份**带引用的 Markdown 文件**。"
+  },
+  "bts": [
+   [
+    "/research",
+    "后台 agent",
+    "读一手来源",
+    "写带引用的 .md"
+   ],
+   [
+    "带引用的 .md",
+    "/grill-with-docs"
+   ]
+  ],
+  "sources": [
+   "research SKILL.md",
+   "research docs 页",
+   "ask-matt SKILL.md（Standalone：/research）"
+  ]
+ },
+ "to-questionnaire": {
+  "trigger": "把问题变成专家问卷",
+  "when": [
+   "当答案**在别人的脑子里** → [[to-questionnaire]]",
+   "当你必须去问**老板、客户或专家** → [[to-questionnaire]]",
+   "当你想==把问题发出去==等他们之后填写 → [[to-questionnaire]]"
+  ],
+  "whatItIs": "它把**你的开放问题**变成一份 Markdown 表单，发给唯一知道答案的那个人。",
+  "howItWorks": [
+   "它**不会**就主题本身考你",
+   "它考你的是**怎么发**：发给谁、要收回什么",
+   "它针对信息缺口写出问题",
+   "答案回来后，作为 /grill-with-docs 或 /to-spec 的输入"
+  ],
+  "example": {
+   "situation": "定价规则只有财务负责人知道。",
+   "youType": "/to-questionnaire 新方案的定价规则",
+   "whatHappens": [
+    "它问谁会读它、你需要什么。",
+    "它写出一份简短问卷。"
+   ],
+   "youGet": "一份**随时可发的问卷文件**。"
+  },
+  "bts": [
+   [
+    "/to-questionnaire",
+    "问怎么发",
+    "写出问题"
+   ],
+   [
+    "答案",
+    "/grill-with-docs 或 /to-spec"
+   ]
+  ],
+  "sources": [
+   "to-questionnaire SKILL.md",
+   "to-questionnaire docs 页",
+   "ask-matt SKILL.md（Standalone）"
+  ]
+ },
+ "grill-with-docs": {
+  "trigger": "追问想法，写词汇表",
+  "when": [
+   "当你**在仓库里有个想法**想磨尖 → [[grill-with-docs]]",
+   "当项目里的词**含糊或一词多义** → [[grill-with-docs]]",
+   "当你要动手做==任何变更==、想留下书面轨迹 → [[grill-with-docs]]"
+  ],
+  "whatItIs": "**主流程的起点**。一场硬追问，同时写下你的词汇表与决策笔记。",
+  "howItWorks": [
+   "它跑两个 skill：**grilling**（提问）和 **domain-modeling**（词汇）",
+   "含糊的术语被固化进 `GLOSSARY.md`",
+   "难以撤销的决策写成简短的 ADR 笔记",
+   "在 spec、tickets 或代码之前做这件事"
+  ],
+  "example": {
+   "situation": "你想在应用里加「teams」，但代码已经把「team」用在两个含义上。",
+   "youType": "/grill-with-docs 加团队计费",
+   "whatHappens": [
+    "它一轮一轮地问问题。",
+    "它发现「team」一词多义，提出两个新词。",
+    "你确认后它更新 GLOSSARY.md。"
+   ],
+   "youGet": "一份**共享计划**，外加更新过的词汇表和 ADR。"
+  },
+  "bts": [
+   [
+    "/grill-with-docs",
+    "调用 grilling",
+    "调用 domain-modeling"
+   ],
+   [
+    "敲定的计划",
+    "/prototype（如需要）",
+    "/to-spec"
+   ]
+  ],
+  "sources": [
+   "grill-with-docs SKILL.md",
+   "grill-with-docs docs 页",
+   "README（#1 与 #2）"
+  ]
+ }
+}

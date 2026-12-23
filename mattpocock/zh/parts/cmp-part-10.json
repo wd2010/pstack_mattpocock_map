@@ -1,0 +1,117 @@
+{
+ "topic": "为 agent 写技能与指令文件",
+ "aspects": {
+  "When": "何时使用",
+  "Strict": "严格度",
+  "Steps": "步骤",
+  "Calls": "调用",
+  "Cost": "成本",
+  "Best size": "适用规模",
+  "Output": "产出",
+  "Edge": "独到之处"
+ },
+ "values": {
+  "When": {
+   "mattpocock": "任何 ==agent== 指令文件",
+   "superpowers": "新建或==修改==技能时"
+  },
+  "Strict": {
+   "mattpocock": "磨尖==指针==措辞",
+   "superpowers": "没有==失败测试==就没有技能"
+  },
+  "Steps": {
+   "mattpocock": "==规则手册==，无步骤",
+   "superpowers": "测试、撰写、==压力测试==、封堵"
+  },
+  "Calls": {
+   "mattpocock": "一个==附加文件==",
+   "superpowers": "==帮手==与测试技能"
+  },
+  "Cost": {
+   "mattpocock": "==低==：读和改",
+   "superpowers": "==高==：要跑测试 agent"
+  },
+  "Best size": {
+   "mattpocock": "==常驻==的那几行要短",
+   "superpowers": "技能控制在 ==500 词内=="
+  },
+  "Output": {
+   "mattpocock": "更尖的==指针==、更短的文档",
+   "superpowers": "==受测==技能、借口表"
+  },
+  "Edge": {
+   "mattpocock": "每种==场景==只留一个触发词",
+   "superpowers": "description 只写==时机=="
+  }
+ },
+ "details": {
+  "When": {
+   "mattpocock": "凡是 agent 会读来获取指令的文件都适用：skills、AGENTS.md、CLAUDE.md。例：把你的 AGENTS.md 变短。",
+   "superpowers": "每次新建或修改技能、在分享之前使用。例：新增一个沉淀经验的技能。"
+  },
+  "Strict": {
+   "mattpocock": "指针里的措辞决定 agent 何时打开文件，所以先修措辞。例：关键词放最前：「Use when writing a PR」。",
+   "superpowers": "你必须先亲眼看到 agent 在没有该技能时失败，哪怕只是小改。先写技能文本再补测试的会被删掉。例：加一行？先测试，否则删。"
+  },
+  "Steps": {
+   "mattpocock": "没有固定的步骤顺序。它是一份关于指针、版式、清晰的「完成」判据、关键词和删减的规则清单。例：读到删减规则那一条，就顺手修剪文件。",
+   "superpowers": "先让 agent 在没有技能的情况下运行，写技能，在高压力场景里测试，再封堵找到的借口。它照搬测试先行的循环。例：agent 说「没时间测试」，你就加一行正面回应这个借口。"
+  },
+  "Calls": {
+   "mattpocock": "只针对技能的建议放在第二个文件 SKILL-MECHANICS.md 里。其他什么都不调用。例：它讲清谁能启动技能：你、agent，或两者。",
+   "superpowers": "它强制使用 test-driven-development 技能，并派帮手子 agent 做压力测试。例：帮手被告知「你只剩 5 分钟」，看它会不会偷懒跳过规则。"
+  },
+  "Cost": {
+   "mattpocock": "你读两个文件、动手改，不跑测试（据步骤推测）。例：修剪一个文件花几分钟。",
+   "superpowers": "每个技能都要先跑无技能版本，再用帮手 agent 做压力运行（据步骤推测）。例：几个帮手 agent，每个不止跑一次。"
+  },
+  "Best size": {
+   "mattpocock": "agent 每条回复都能看到的行，每个词都持续耗成本，所以下狠手砍。例：一行短句指向一份长文档。",
+   "superpowers": "入门技能控制在 150 词以下，常加载的技能 200 词以下，其余 500 词以下。例：一屏放得下的技能。"
+  },
+  "Output": {
+   "mattpocock": "重写的触发行和一份瘦身后的文件。例：两行同义的话合并成一行。",
+   "superpowers": "一份经过真实失败运行检验的技能，附常见借口的答案。例：「借口：没时间测试。回答：事后返工代价更高。」"
+  },
+  "Edge": {
+   "mattpocock": "指同一场景的词合并成一个，并且说「该做什么」，不说「别做什么」。例：写「写单行注释」，而不是「别写长注释」。",
+   "superpowers": "description 必须只说何时使用技能，绝不概括其步骤——agent 会照着摘要做而跳过正文。例：一句「任务之间要评审」的 description 让 agent 少做了一次评审。"
+  }
+ },
+ "pick": {
+  "mattpocock": "尖锐的触发指针",
+  "superpowers": "对失败做过检验"
+ },
+ "bestWhy": "指针短，记忆负担轻",
+ "cases": [
+  {
+   "case": "给臃肿的 AGENTS.md 瘦身",
+   "winner": "mattpocock",
+   "why": "砍掉死行，磨尖指针"
+  },
+  {
+   "case": "给团队发布技能",
+   "winner": "superpowers",
+   "why": "先对着失败运行检验过"
+  },
+  {
+   "case": "agent 总在躲开的技能",
+   "winner": "superpowers",
+   "why": "压力测试加借口表"
+  },
+  {
+   "case": "快速微调一处 description",
+   "winner": "mattpocock",
+   "why": "指针规则，无需测试环境"
+  },
+  {
+   "case": "清理过时的 CLAUDE.md",
+   "winner": "mattpocock",
+   "why": "删旧行，每条规则一个家"
+  }
+ ],
+ "sources": [
+  "mattpocock writing-for-agents",
+  "superpowers writing-skills"
+ ]
+}

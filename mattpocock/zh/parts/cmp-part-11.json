@@ -1,0 +1,118 @@
+{
+ "topic": "从一场结束的会话里学东西",
+ "aspects": {
+  "When": "何时使用",
+  "Strict": "严格度",
+  "Steps": "步骤",
+  "Asks you?": "是否询问你",
+  "Calls": "调用",
+  "Output": "产出",
+  "Cost": "成本",
+  "Edge": "独到之处"
+ },
+ "values": {
+  "When": {
+   "pstack": "你说 ==reflect==",
+   "mattpocock": "会话==表现不佳==之后"
+  },
+  "Strict": {
+   "pstack": "经验先==核验==再分类",
+   "mattpocock": "重复的错误==上自动检查=="
+  },
+  "Steps": {
+   "pstack": "找日志、评审、==合并==、批准、应用",
+   "mattpocock": "读日志、扫描、==排序==建议"
+  },
+  "Asks you?": {
+   "pstack": "==要==，编辑前先批准",
+   "mattpocock": "==列==建议、你来定"
+  },
+  "Calls": {
+   "pstack": "==四个==帮手加技能构建器",
+   "mattpocock": "一份==写作指南==技能"
+  },
+  "Output": {
+   "pstack": "==技能修改==、待办工单",
+   "mattpocock": "排好序的==环境==修复"
+  },
+  "Cost": {
+   "pstack": "==高==：四个 Opus agent",
+   "mattpocock": "==低==：一个 agent 跑一遍"
+  },
+  "Edge": {
+   "pstack": "==跳过==一次性问题",
+   "mattpocock": "由评审者==强制执行==规则"
+  }
+ },
+ "details": {
+  "When": {
+   "pstack": "干完真实工作后说「reflect」运行。闲聊不适用，一次性问题不成教训。例：一场 agent 卡了两次的长构建之后。",
+   "mattpocock": "构建结束后你自己输入 /retro，尤其是糟糕的那场。例：agent 花了一个小时才找对文件。"
+  },
+  "Strict": {
+   "pstack": "由一个收尾帮手核验每条经验背后的证据并分类：Accepted、Rejected 或 Backlog。凡 lint 能强制执行的都移入 Backlog。例：「说完成前先跑测试」变成一条自动检查的待办。",
+   "mattpocock": "有固定模式的错误上自动检查，而不是再添一条书面规则。只有需要判断力的才写成规则。例：禁用的 import 上 lint 规则，不往 AGENTS.md 里加注。"
+  },
+  "Steps": {
+   "pstack": "它找到聊天日志，跑三位评审者，合并发现，等你批准，然后动手改技能。例：一次对技能触发词的一行修复。",
+   "mattpocock": "它读聊天日志，扫过七个领域，然后按严重程度从高到低列出建议。例：「找文件」「自动检查」这类领域。"
+  },
+  "Asks you?": {
+   "pstack": "它展示完整的 Accepted、Rejected、Backlog 清单并等你点头，因为技能改动影响此后每个 agent。Backlog 项单独归档。例：你说「只应用第 1 和第 3 项」。",
+   "mattpocock": "它只列建议、按严重度排序，自己什么都不改。例：你选定「加一条 lint 规则」，下一步自己动手。"
+  },
+  "Calls": {
+   "pstack": "三位评审者加一个合并笔记的帮手，更大的修改交给一个技能构建技能。例：整段新增内容交给技能构建技能。",
+   "mattpocock": "它先加载 writing-for-agents 指南，然后独立工作、不用帮手。例：按指南规则给新的 AGENTS.md 行措辞。"
+  },
+  "Output": {
+   "pstack": "对现有技能的真实修改、更好的触发 description，偶尔一条新技能。例：它重写一段 description，让技能下次能被触发。",
+   "mattpocock": "改的是 agent 的环境，不是代码。例：指向正确目录的指针、一条 lint 规则、一份更短的 AGENTS.md，或一条新评审规则。"
+  },
+  "Cost": {
+   "pstack": "默认四个帮手全跑在 Opus 上——最大的模型（成本为推测）。例：对一份长日志跑四次大模型。",
+   "mattpocock": "文本不派帮手，开销应当很小（据文本推测）。例：读一遍日志，回一份清单。"
+  },
+  "Edge": {
+   "pstack": "它只保留可能再发生的教训。例：改错字被无视；技能没被触发则保留。",
+   "mattpocock": "编码规则交给审查 agent——它空闲记忆最多——而不是写代码的 agent。例：禁用模式在评审时被抓住。"
+  }
+ },
+ "pick": {
+  "pstack": "经验变成技能修改",
+  "mattpocock": "修检查项、改 AGENTS.md"
+ },
+ "bestWhy": "把教训直接变成技能修改",
+ "cases": [
+  {
+   "case": "技能没能被触发",
+   "winner": "pstack",
+   "why": "直接重写技能 description"
+  },
+  {
+   "case": "缺 lint 检查、形同虚设",
+   "winner": "mattpocock",
+   "why": "建自动检查，而不是堆更多规则"
+  },
+  {
+   "case": "AGENTS.md 臃肿",
+   "winner": "mattpocock",
+   "why": "修剪指令文件、砍掉无用行"
+  },
+  {
+   "case": "团队用工单跟进改进",
+   "winner": "pstack",
+   "why": "自动归档 Backlog 项"
+  },
+  {
+   "case": "单人低成本的复盘",
+   "winner": "mattpocock",
+   "why": "一个 agent，没有批准环节"
+  }
+ ],
+ "sources": [
+  "pstack reflect",
+  "mattpocock retro",
+  "pstack correct (makes repeat mistakes impossible)"
+ ]
+}

@@ -1,0 +1,700 @@
+--- META ---
+{
+ "id": "mattpocock",
+ "name": "Matt Pocock skills map",
+ "version": "mattpocock-skills v1.3.1 (plugin.json), commit 49dd158",
+ "tagline": "Skills for real engineers: small, composable, not vibe coding.",
+ "authors": "Matt Pocock (@mattpocock)",
+ "sources": [
+  {
+   "label": "mattpocock/skills (GitHub)",
+   "url": "https://github.com/mattpocock/skills"
+  },
+  {
+   "label": "README (overview and reference)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/README.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (router and flows)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "plugin.json manifest (27 skills)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/.claude-plugin/plugin.json"
+  },
+  {
+   "label": "Docs pages",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/docs/engineering/ask-matt.md"
+  },
+  {
+   "label": "Gary Chen: 1.3 update breakdown (YouTube, zh-TW)",
+   "url": "https://youtu.be/QqhyqMvdx5Q"
+  }
+ ],
+ "countNote": "27 skills in the plugin.json manifest (20 engineering + 7 productivity). Skipped: skills/misc/*, skills/in-progress/* (not in the manifest; the misc ones are frozen per .out-of-scope/frozen-misc-skills.md).",
+ "nav": "mattpocock",
+ "logo": ""
+}
+--- SN ---
+{"plan": "Plan", "design": "Design", "build": "Build", "test": "Test", "deploy": "Deploy", "maintain": "Maintain"}
+--- L ---
+{"stage": "Stage", "anytime": "Anytime", "item": "skill", "items": "skills", "stageNote": "**This is a stage, not a skill.** You run the skills inside its categories.", "anyNote": "**Not tied to one stage.** Use these at any point."}
+--- ORDER ---
+[
+ "plan",
+ "design",
+ "build",
+ "test",
+ "deploy",
+ "maintain"
+]
+--- CHROME ---
+{
+ "sm-sub": "Skills for real engineers: small, composable, not vibe coding.",
+ "vpill": "mattpocock-skills v1.3.1 (plugin.json), commit 49dd158",
+ "order": [
+  {
+   "n": "1",
+   "b": "Plan",
+   "small": "Matt&#x27;s pack is built for this stage. The rule:"
+  },
+  {
+   "n": "2",
+   "b": "Design",
+   "small": "Settle the shape before building: answer quest"
+  },
+  {
+   "n": "3",
+   "b": "Build",
+   "small": "Build in small test-first steps. Tests come fi"
+  },
+  {
+   "n": "4",
+   "b": "Test",
+   "small": "Testing itself happens inside Build (/tdd). Th"
+  },
+  {
+   "n": "5",
+   "b": "Deploy",
+   "small": "Get the change out: a clear pull request, and "
+  },
+  {
+   "n": "6",
+   "b": "Maintain",
+   "small": "Keep it healthy: sort new issues, learn from s"
+  }
+ ],
+ "footer": [
+  "mattpocock/skills (GitHub)",
+  "README (overview and reference)",
+  "ask-matt SKILL.md (router and flows)",
+  "plugin.json manifest (27 skills)",
+  "Docs pages",
+  "Gary Chen: 1.3 update breakdown (YouTube, zh-TW)"
+ ]
+}
+=== stage plan ===
+{
+ "id": "plan",
+ "name": "Plan",
+ "coverage": "full",
+ "principle": "Matt's pack is **built for this stage**. The rule: ==agree what to build before any code==, using hard interviews, then write it down.",
+ "when": [
+  "When an idea is fuzzy → you are in Plan: start with /grill-with-docs",
+  "When the answer is in someone else's head → you are in Plan: /to-questionnaire",
+  "When the job is too big for one session → you are in Plan: /wayfinder"
+ ],
+ "sources": [
+  {
+   "label": "README (#1 The agent didn't do what I want)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/README.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (The main flow)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "grilling SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/productivity/grilling/SKILL.md"
+  }
+ ]
+}
+=== stage design ===
+{
+ "id": "design",
+ "name": "Design",
+ "coverage": "full",
+ "principle": "Settle the **shape** before building: answer questions with throwaway code, and fix the project's **words** and **modules**. ==Words first, shape second.==",
+ "when": [
+  "When a question needs a runnable answer → you are in Design: /prototype",
+  "When a word means two things → you are in Design: /domain-modeling",
+  "When a module's shape is unclear → you are in Design: /codebase-design"
+ ],
+ "sources": [
+  {
+   "label": "README (#2 and #4)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/README.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (main flow step 2)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (Vocabulary underneath)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ]
+}
+=== stage build ===
+{
+ "id": "build",
+ "name": "Build",
+ "coverage": "full",
+ "principle": "Build in **small test-first steps**. ==Tests come first, one slice at a time.== Bugs get a feedback loop before any guess.",
+ "when": [
+  "When you have a ticket → you are in Build: /implement",
+  "When you have a whole spec → you are in Build: /implement-spec",
+  "When a hard bug appears → you are in Build: /diagnosing-bugs"
+ ],
+ "sources": [
+  {
+   "label": "README (#3 The code doesn't work)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/README.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (main flow step 3)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (On-ramps, diagnosing-bugs)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ]
+}
+=== stage test ===
+{
+ "id": "test",
+ "name": "Test",
+ "coverage": "partial",
+ "principle": "Testing itself happens **inside Build** (/tdd). This stage is the **review**: ==check the whole change against standards and the spec==.",
+ "when": [
+  "When a branch is done → you are in Test: /code-review",
+  "When /implement finishes → /code-review already runs for you"
+ ],
+ "gap": "No separate QA, e2e or browser-testing skill. Tests live in /tdd (Build). The review is /code-review.",
+ "sources": [
+  {
+   "label": "code-review SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/code-review/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (main flow step 3)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ]
+}
+=== stage deploy ===
+{
+ "id": "deploy",
+ "name": "Deploy",
+ "coverage": "partial",
+ "principle": "Get the change out: a clear **pull request**, and a script for the ==steps only a human can do==.",
+ "when": [
+  "When you open a pull request → you are in Deploy: /pr",
+  "When you must set secrets or do a cutover by hand → you are in Deploy: /wizard"
+ ],
+ "gap": "No CI/CD, release, or rollout skill. /pr and /wizard are the only shipping helpers.",
+ "sources": [
+  {
+   "label": "pr SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/pr/SKILL.md"
+  },
+  {
+   "label": "wizard SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/wizard/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (main flow, /pr)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ]
+}
+=== stage maintain ===
+{
+ "id": "maintain",
+ "name": "Maintain",
+ "coverage": "partial",
+ "principle": "Keep it healthy: **sort new issues**, **learn from sessions**, and ==check the code's shape every few days==.",
+ "when": [
+  "When issues pile up → you are in Maintain: /triage",
+  "When a session went badly → you are in Maintain: /retro",
+  "When you have spare time → you are in Maintain: /improve-codebase-architecture"
+ ],
+ "gap": "No monitoring, logs, metrics or incident skill. Maintenance is about issues, agent setup and code shape.",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (On-ramps: triage)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (Codebase health)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (main flow step 4)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ]
+}
+=== cat get-answers ===
+{
+ "id": "get-answers",
+ "stage": "plan",
+ "name": "Get answers you lack",
+ "blurb": "Look things up, or ask the person who knows.",
+ "principle": "If the answer is **not in your head**, go get it. ==Facts are the agent's job; decisions are yours.==",
+ "when": [
+  "When you need facts from docs or code → start with research",
+  "When the answer is in someone else's head → start with to-questionnaire"
+ ],
+ "chain": [
+  "research",
+  "to-questionnaire"
+ ],
+ "chainWhy": "Both are standalone and feed /grill-with-docs (ask-matt Standalone). The two are independent; their order here is inferred.",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (Standalone: /research, /to-questionnaire)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "research SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/research/SKILL.md"
+  },
+  {
+   "label": "to-questionnaire SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/productivity/to-questionnaire/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "inferred"
+}
+=== cat idea-to-tickets ===
+{
+ "id": "idea-to-tickets",
+ "stage": "plan",
+ "name": "Sharpen the idea into tickets",
+ "blurb": "The main flow: grill, write the spec, split into tickets.",
+ "principle": "One unbroken thread: ==grill → spec → tickets==. Keep one context window until the tickets exist.",
+ "when": [
+  "When you have an idea in a repo → start with grill-with-docs",
+  "When the grilling is done and the build spans sessions → to-spec",
+  "When you have a spec → to-tickets"
+ ],
+ "chain": [
+  "grill-with-docs",
+  "to-spec",
+  "to-tickets"
+ ],
+ "chainWhy": "ask-matt main flow steps 1 and 3 give this order. Context hygiene says do not compact or clear until after /to-tickets (ask-matt L36-38).",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (main flow L15-34)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (Context hygiene L36-40)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "grill-with-docs SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/grill-with-docs/SKILL.md"
+  },
+  {
+   "label": "to-spec SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/to-spec/SKILL.md"
+  },
+  {
+   "label": "to-tickets SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/to-tickets/SKILL.md"
+  }
+ ],
+ "nodeCount": 3,
+ "chainInferred": "sourced"
+}
+=== cat chart-huge ===
+{
+ "id": "chart-huge",
+ "stage": "plan",
+ "name": "Chart a huge foggy job",
+ "blurb": "For work too big for one session.",
+ "principle": "When the way is not visible, ==make decisions first, build later==. Hand off to /to-spec.",
+ "when": [
+  "When the job is too big for one session → start with wayfinder",
+  "When the map is clear → to-spec"
+ ],
+ "chain": [
+  "wayfinder",
+  "to-spec"
+ ],
+ "chainWhy": "ask-matt L52-54: when the map clears, it hands off at /to-spec, not /implement.",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (On-ramps, wayfinder L52-54)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "wayfinder SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/wayfinder/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "sourced"
+}
+=== cat try-throwaway ===
+{
+ "id": "try-throwaway",
+ "stage": "design",
+ "name": "Try it with throwaway code",
+ "blurb": "Answer a design question by building a quick demo.",
+ "principle": "When a question can't be settled by talking, ==build a cheap thing and look at it==.",
+ "when": [
+  "When a question needs a runnable answer → hand off, then prototype",
+  "When the prototype answers it → hand the lesson back"
+ ],
+ "chain": [
+  "handoff",
+  "prototype"
+ ],
+ "chainWhy": "ask-matt step 2 (L20-23): handoff out, prototype, handoff back. The chain shows the first two; the return handoff is the third step.",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (main flow step 2 L20-23)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "handoff SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/productivity/handoff/SKILL.md"
+  },
+  {
+   "label": "prototype SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/prototype/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "sourced"
+}
+=== cat words-and-shape ===
+{
+ "id": "words-and-shape",
+ "stage": "design",
+ "name": "Pick the words and the shape",
+ "blurb": "Clean up the project's words and its modules.",
+ "principle": "Good names and deep modules make everything after easier. ==Words first, shape second.==",
+ "when": [
+  "When a word means two things → start with domain-modeling",
+  "When a module's shape is unclear → codebase-design"
+ ],
+ "chain": [
+  "domain-modeling",
+  "codebase-design"
+ ],
+ "chainWhy": "Both sit 'underneath' other skills (ask-matt L62-67). Order is inferred: the glossary words name the seams.",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (Vocabulary underneath L62-67)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "domain-modeling SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/domain-modeling/SKILL.md"
+  },
+  {
+   "label": "codebase-design SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/codebase-design/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "inferred"
+}
+=== cat build-one ===
+{
+ "id": "build-one",
+ "stage": "build",
+ "name": "Build one piece",
+ "blurb": "One ticket or one small job, test-first.",
+ "principle": "Build **one slice at a time** and review before commit. ==Clear the context between tickets.==",
+ "when": [
+  "When you have a ticket or small job → start with implement",
+  "When you want only test-first code → use tdd alone"
+ ],
+ "chain": [
+  "implement",
+  "tdd"
+ ],
+ "chainWhy": "implement/SKILL.md L11: calls tdd where possible, at pre-agreed seams.",
+ "sources": [
+  {
+   "label": "implement SKILL.md (L11-17)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement/SKILL.md"
+  },
+  {
+   "label": "tdd SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/tdd/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (main flow L26-30)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "sourced"
+}
+=== cat build-spec ===
+{
+ "id": "build-spec",
+ "stage": "build",
+ "name": "Build the whole spec",
+ "blurb": "Parallel helpers on one integration branch.",
+ "principle": "Treat tickets as a **graph**, not a list. ==Run everything ready at once.==",
+ "when": [
+  "When you want to orchestrate the whole spec → start with implement-spec"
+ ],
+ "chain": [
+  "implement-spec",
+  "tdd"
+ ],
+ "chainWhy": "implement-spec/SKILL.md L29: each implementer calls tdd for its ticket.",
+ "sources": [
+  {
+   "label": "implement-spec SKILL.md (L27-36)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement-spec/SKILL.md"
+  },
+  {
+   "label": "tdd SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/tdd/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "sourced"
+}
+=== cat fix-bug ===
+{
+ "id": "fix-bug",
+ "stage": "build",
+ "name": "Fix a hard bug",
+ "blurb": "Make the bug fail on demand, then fix it.",
+ "principle": "Don't guess. ==First make a tight loop that goes red on this bug.==",
+ "when": [
+  "When a bug resists a first look → start with diagnosing-bugs",
+  "When the cause is found → add the regression test with tdd"
+ ],
+ "chain": [
+  "diagnosing-bugs",
+  "tdd"
+ ],
+ "chainWhy": "diagnosing-bugs Phase 5 (L114) fixes with a regression test. Naming tdd as the next step is inferred.",
+ "sources": [
+  {
+   "label": "diagnosing-bugs SKILL.md (L18-130)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/diagnosing-bugs/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (On-ramps L50)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "inferred"
+}
+=== cat review-change ===
+{
+ "id": "review-change",
+ "stage": "test",
+ "name": "Check the change",
+ "blurb": "Review the diff against standards and spec.",
+ "principle": "Review with fresh eyes. ==Two reviewers, two questions: follows the standards? matches the spec?==",
+ "when": [
+  "When a branch or PR needs review → start with code-review"
+ ],
+ "chain": [
+  "code-review"
+ ],
+ "chainWhy": "One skill. /implement and /implement-spec call it for you (implement L15; implement-spec L36).",
+ "sources": [
+  {
+   "label": "code-review SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/code-review/SKILL.md"
+  },
+  {
+   "label": "implement SKILL.md (L15)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement/SKILL.md"
+  }
+ ],
+ "nodeCount": 1,
+ "chainInferred": "sourced"
+}
+=== cat open-pr ===
+{
+ "id": "open-pr",
+ "stage": "deploy",
+ "name": "Open the pull request",
+ "blurb": "A clear PR body with proof.",
+ "principle": "A PR should show **what changed, that it works, and how risky it is**. ==Smallest picture that makes it clear.==",
+ "when": [
+  "When you open a pull request → use pr"
+ ],
+ "chain": [
+  "pr"
+ ],
+ "chainWhy": "One skill; model-invoked whenever a PR is written (ask-matt L32).",
+ "sources": [
+  {
+   "label": "pr SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/pr/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (main flow L32)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ],
+ "nodeCount": 1,
+ "chainInferred": "sourced"
+}
+=== cat human-steps ===
+{
+ "id": "human-steps",
+ "stage": "deploy",
+ "name": "Do the human-only steps",
+ "blurb": "Scripts for secrets, dashboards and cutovers.",
+ "principle": "If only a human can do it, ==give them a wizard==, not an essay.",
+ "when": [
+  "When you must set secrets or credentials → use wizard",
+  "When a one-off migration needs a human → use wizard"
+ ],
+ "chain": [
+  "wizard"
+ ],
+ "chainWhy": "One skill; model-invoked when the agent hits a wall only you can pass (ask-matt L90).",
+ "sources": [
+  {
+   "label": "wizard SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/wizard/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (Standalone L90)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  }
+ ],
+ "nodeCount": 1,
+ "chainInferred": "sourced"
+}
+=== cat sort-issues ===
+{
+ "id": "sort-issues",
+ "stage": "maintain",
+ "name": "Sort new issues",
+ "blurb": "Turn raw reports into agent-ready work.",
+ "principle": "Raw reports need a **label and a brief**. ==Only triage issues you didn't create.==",
+ "when": [
+  "When bugs and requests pile up → use triage",
+  "When an issue is ready-for-agent → implement"
+ ],
+ "chain": [
+  "triage",
+  "implement"
+ ],
+ "chainWhy": "ask-matt L46: triage produces agent-ready issues that /implement later picks up.",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (On-ramps L46-48)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "triage SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/triage/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "sourced"
+}
+=== cat learn-and-tidy ===
+{
+ "id": "learn-and-tidy",
+ "stage": "maintain",
+ "name": "Look back and tidy up",
+ "blurb": "Improve the agent's setup and the code's shape.",
+ "principle": "After a session, **fix the environment**; every few days, ==fix the code's shape==.",
+ "when": [
+  "When a session went badly or a bug is fixed → start with retro",
+  "When retro says there is no good seam → improve-codebase-architecture"
+ ],
+ "chain": [
+  "retro",
+  "improve-codebase-architecture"
+ ],
+ "chainWhy": "ask-matt L50: after a fix, run /retro; if the finding is a missing seam, that is a job for /improve-codebase-architecture.",
+ "sources": [
+  {
+   "label": "ask-matt SKILL.md (main flow step 4 L34)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (On-ramps L50)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "ask-matt SKILL.md (Codebase health L60)",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+   "label": "retro SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/retro/SKILL.md"
+  },
+  {
+   "label": "improve-codebase-architecture SKILL.md",
+   "url": "https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/improve-codebase-architecture/SKILL.md"
+  }
+ ],
+ "nodeCount": 2,
+ "chainInferred": "sourced"
+}
+=== any router ===
+{
+ "id": "router",
+ "name": "Router",
+ "blurb": "The front door. Tell it your situation and it names the skills.",
+ "items": [
+  "ask-matt"
+ ]
+}
+=== any setup ===
+{
+ "id": "setup",
+ "name": "Set up once",
+ "blurb": "Run once per repo before the engineering skills.",
+ "items": [
+  "setup-matt-pocock-skills"
+ ]
+}
+=== any interview ===
+{
+ "id": "interview",
+ "name": "Interview and re-explain",
+ "blurb": "Hard questions in, plain words out. Used inside many other skills.",
+ "items": [
+  "grilling",
+  "grill-me",
+  "wait-what"
+ ]
+}
+=== any learn-write ===
+{
+ "id": "learn-write",
+ "name": "Learn and write",
+ "blurb": "Learn a topic; write docs agents can read.",
+ "items": [
+  "teach",
+  "writing-for-agents"
+ ]
+}

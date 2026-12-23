@@ -1,0 +1,138 @@
+{
+ "topic": "执行一份已批准的计划",
+ "aspects": {
+  "When": "何时使用",
+  "Strict": "严格度",
+  "Steps": "步骤",
+  "Asks you?": "是否询问你",
+  "Output": "产出",
+  "Calls": "调用",
+  "Speed": "速度",
+  "Edge": "独到之处"
+ },
+ "values": {
+  "When": {
+   "pstack": "多个==帮手==同时开工",
+   "mattpocock": "计划已切成==工单==",
+   "superpowers": "计划里任务==相互独立=="
+  },
+  "Strict": {
+   "pstack": "拿不出==证据==就算缺失",
+   "mattpocock": "==顺序==先行、评审殿后",
+   "superpowers": "每任务之后==评审=="
+  },
+  "Steps": {
+   "pstack": "规划、派出、==回收==、汇报",
+   "mattpocock": "开分支、施工、==汇流==、评审",
+   "superpowers": "每任务：==施工==、评审、修复"
+  },
+  "Asks you?": {
+   "pstack": "==不问==，只交报告",
+   "mattpocock": "==全程==不停顿确认",
+   "superpowers": "只有==四种==理由"
+  },
+  "Output": {
+   "pstack": "一张==结果==表",
+   "mattpocock": "一条==共享分支== + PR",
+   "superpowers": "==进度日志==加分支"
+  },
+  "Calls": {
+   "pstack": "普通==帮手== agent",
+   "mattpocock": "先 ==tdd== 后 code-review",
+   "superpowers": "==Worktree== 准备、分支收尾"
+  },
+  "Speed": {
+   "pstack": "齐上齐下，==代价高==",
+   "mattpocock": "==多==工单并行",
+   "superpowers": "==昂贵==，每任务全新帮手"
+  },
+  "Edge": {
+   "pstack": "帮手==竞速==同一任务",
+   "mattpocock": "每工单独立==副本==",
+   "superpowers": "5 轮后==自行决断=="
+  }
+ },
+ "details": {
+  "When": {
+   "pstack": "用来同时派出多个帮手 agent。它们各领一部分工作，或全都尝试同一份工作。例：五个帮手各查你应用的一个不同目录。",
+   "mattpocock": "在 /to-spec 和 /to-tickets 写好计划并切成工单之后使用。例：GitHub 上 8 张工单，其中一些必须等其他工单完成。",
+   "superpowers": "计划里的任务几乎互不依赖时使用。纠缠在一起的任务需要另一套打法。例：「加登录」「加登出」「加密码重置」可以各建各的。"
+  },
+  "Strict": {
+   "pstack": "每个帮手必须报告 PASS、ISSUES 或 BLOCKED 并出示证据。没有证据算缺口，绝不算通过。例：帮手忘了说自己核查的是哪个 commit，就被重派一次。",
+   "mattpocock": "工单按链接允许的顺序施工，全部完成后统一跑一次 code-review。例：工单 3 要等工单 1 做完。",
+   "superpowers": "每个任务完成后，先由一位全新评审者核对它符合计划且质量过关，然后才开始下一个任务。例：评审说不行，施工者修，评审只复检那处修复。"
+  },
+  "Steps": {
+   "pstack": "它先定义「完成」长什么样，同时启动所有帮手，汇总各自发现，最后交回一张表。例：5 个帮手出发，1 份总结回来。",
+   "mattpocock": "它建一条共享分支，施工每张就绪工单并汇入共享分支，启动因解锁而就绪的工单，最后整体评审。例：工单 1 完成，工单 3 随之解锁。",
+   "superpowers": "施工者做任务，评审者把关，双方最多五轮修复；收尾时一次终审覆盖全部。例：从修复第 4 轮起切换到更强的 AI 模型。"
+  },
+  "Asks you?": {
+   "pstack": "运行期间它不停下来问你任何事。它等帮手回来，交一份报告。例：你启动后走开，回来看表即可。",
+   "mattpocock": "它全程不停顿找你确认。如果你的配置需要一次，它会在首张工单落地后开一个草稿 PR。例：你只在最后看一眼 PR。",
+   "superpowers": "只有四种情况会停：不可回退的事、涉及安全的事、要伸出自己目录之外的事（如 push 或发布）、计划烂到没法猜的事。例：force-push 之前它会问。"
+  },
+  "Output": {
+   "pstack": "一张简短的结果表：每个问题一行并附证据，外加缺口清单。例：「4 PASS，1 ISSUES」。",
+   "mattpocock": "整份规格最终在一条分支上建成，每张工单都已关闭。例：一条叫 feature/spec-42 的分支，进入待评审状态。",
+   "superpowers": "一份进度文件，列出每个任务、它自行做出的每个决定和每个 commit，外加一条评审过的分支。例：一行「Task 3: complete」。"
+  },
+  "Calls": {
+   "pstack": "每个帮手都是在后台运行的通用 AI agent，各拿一份独立的代码副本或独立的输出目录。例：帮手 2 只写自己的目录。",
+   "mattpocock": "每个施工者用 tdd 技能建自己的工单，完成的分支交给 code-review 技能。例：一位施工者随后修掉评审发现的所有问题。",
+   "superpowers": "它用 using-git-worktrees 技能做环境准备，用 finishing-a-development-branch 技能收尾。例：它在自己那份独立的代码副本里开工。"
+  },
+  "Speed": {
+   "pstack": "所有帮手同时运行，成本随派出数量增长。例：5 个帮手大约用掉 5 倍 token。",
+   "mattpocock": "每张就绪的工单同时开工，各在自己那份代码副本里。例：工单 1、2 并肩施工。",
+   "superpowers": "每个任务都配全新施工者和评审者；它的姊妹技能 executing-plans 在一个会话里全做，成本更低。例：10 个任务约 20 次帮手运行。"
+  },
+  "Edge": {
+   "pstack": "多个帮手尝试同一份工作，由你预先定下的规则挑出胜者：先通过者胜、全体排名，或多轮取优。例：三个 AI 模型各修同一个 bug。",
+   "mattpocock": "每个施工者在自己分支上的独立代码副本里工作，由另一个帮手负责把成果汇回来。例：两个施工者永远不共享同一份副本。",
+   "superpowers": "五轮修复后，它对每个遗留问题自行决断并继续推进。例：小问题写进进度日志，留给以后。"
+  }
+ },
+ "pick": {
+  "pstack": "多帮手竞速",
+  "mattpocock": "追踪器上的工单图",
+  "superpowers": "每任务全新评审者"
+ },
+ "bestWhy": "同时建带链接的工单，只出一条分支",
+ "cases": [
+  {
+   "case": "工单挂在追踪器上",
+   "winner": "mattpocock",
+   "why": "每工单独立副本，最后统一评审"
+  },
+  {
+   "case": "每任务过质量关",
+   "winner": "superpowers",
+   "why": "每个任务先检查再进下一个"
+  },
+  {
+   "case": "对比相互竞争的尝试",
+   "winner": "pstack",
+   "why": "同一任务、多次尝试、规则定胜负"
+  },
+  {
+   "case": "长时间无人值守运行",
+   "winner": "superpowers",
+   "why": "从不等待；把自己的决定写下来"
+  },
+  {
+   "case": "大量并行核查",
+   "winner": "pstack",
+   "why": "拆分任务，一份带证据的报告"
+  }
+ ],
+ "sources": [
+  "pstack swarm",
+  "mattpocock implement-spec",
+  "superpowers subagent-driven-development",
+  "mattpocock implement",
+  "superpowers executing-plans",
+  "superpowers dispatching-parallel-agents"
+ ]
+}

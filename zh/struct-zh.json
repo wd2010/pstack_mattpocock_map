@@ -1,0 +1,316 @@
+{
+ "meta": {
+  "tagline": "想跑得快，就先扎得深。pstack 帮你写得更少，但质量更高。严谨的 agent 工作流，你可以放心并行。",
+  "authors": "Lauren Tan (@poteto)、Cursor；Claude Code 移植版：Michael Denyer",
+  "countNote": "flavio 文章说 24 skills/23 principles/22 playbooks（+1 内部）；仓库 README 与目录显示 28 skills、24 principles、23 个 playbook 文件；marketplace 显示 52 skills（=28+24）和 2 个 subagents。",
+  "sources": [
+   "pstack（Cursor 官方插件）",
+   "pstack 指南（10 章）",
+   "poteto-mode 路由器与 playbooks",
+   "pstack-claude（非官方 Claude Code 移植版）",
+   "pstack-claude 参考文档",
+   "Flavio Copes, pstack",
+   "poteto on X：pstack 完全指南 第 1 部分"
+  ]
+ },
+ "L": {
+  "stage": "阶段",
+  "anytime": "随时可用",
+  "item": "skill",
+  "items": "skills",
+  "stageNote": "**这是一个阶段，不是 skill。**你执行的是它各分类里的 skills。",
+  "anyNote": "**不绑定某个阶段。**任何时候都可以用。"
+ },
+ "SN": {
+  "plan": "计划",
+  "design": "设计",
+  "build": "构建",
+  "test": "测试",
+  "deploy": "部署",
+  "maintain": "维护"
+ },
+ "stages": {
+  "plan": {
+   "principle": "pstack **刻意没有规划类 skill**（\"最好的规格说明就是代码\"）。在这里，规划意味着==先理解==：复述问题、读懂代码如何工作以及为什么这样写，并通过运行一些东西来回答悬而未决的问题。",
+   "when": [
+    "当一份报告模糊或嘈杂 → 先让 /poteto-mode 复述它，先不写代码",
+    "当你必须修改不认识的代码 → 你正处于计划阶段：从 /how 开始",
+    "当一个任务太大或风险太高、一个 playbook 扛不住 → 你正处于计划阶段：/figure-it-out 设计整个执行",
+    "当你要离开、稍后再审查 → 先建好决策日志（/show-me-your-work）"
+   ],
+   "gap": "没有需求收集、访谈或意图文件类 skill。最接近的是只读的 Investigation playbook、复述优先的 prompt，以及 Multi-phase plan playbook（是 playbook，不是 skill）。",
+   "sources": [
+    "pstack README（L248：\"i don't believe in planning. the best spec is code.\"）",
+    "指南第 2 章：先复述嘈杂的报告（L61-67）",
+    "指南第 3 章：只读调查与 /how（L9-25）",
+    "指南第 4 章：设计定下来之后再规划（L101-117）",
+    "multi-phase-plan playbook（L5-11）"
+   ]
+  },
+  "design": {
+   "principle": "写代码之前先定下**代码的形态**：画出调用方怎么用它，让==多个尝试互相竞争==，选更小的接口。悬而未决的问题用一个原型来回答，而不是开会辩论。（仅限代码设计。pstack 没有 UI 设计相关内容。）",
+   "when": [
+    "当新代码跨过函数边界 → 你正处于设计阶段：/architect",
+    "当一次尝试就会锁定错误的形态 → 你正处于设计阶段：/arena",
+    "当悬而未决的问题可以靠运行来回答 → 跑 Prototype playbook，而不是辩论",
+    "当争议设计很难回退 → /architect，上线前再 /interrogate"
+   ],
+   "sources": [
+    "指南第 4 章 /architect 与 /arena（L9-31）",
+    "指南第 4 章：一个任务配得上多少设计（L119-131）",
+    "prototype playbook（L7-12）",
+    "poteto-mode SKILL.md：争议设计（L24）"
+   ]
+  },
+  "build": {
+   "principle": "做**证据所能支持的最小改动**，测试便宜时就测试先行，然后在任何人审查之前==清理掉赘余和注释==。",
+   "when": [
+    "当形态已定、你开始动手写 → 你正处于构建阶段",
+    "当 bug 有便宜的本地测试路径 → /tdd，然后修复",
+    "当你碰 `.ts` 或 `.tsx` → /typescript-best-practices",
+    "当 diff 可以提交 → 先 /deslop，审查前再 /no-comments"
+   ],
+   "sources": [
+    "指南第 5 章：构建类 playbooks（L5-35）",
+    "指南第 5 章 /tdd、TypeScript 规则与清理（L43-81）",
+    "bug-fix playbook（L7-13）",
+    "feature playbook（L5-17）",
+    "refactoring playbook（L7-14）"
+   ]
+  },
+  "test": {
+   "principle": "\"能编译\"不是证据。**在真实产物上证明它**，==核查你测出的任何数字==，然后让其他模型攻击这份 diff。",
+   "when": [
+    "当你完成一次改动 → 你正处于测试阶段：说清完成条件，然后运行真实的东西",
+    "当没有任何东西能驱动应用 → /create-verification-skill",
+    "当一个小 diff 让你不放心 → /blast-radius",
+    "当你测出一个提速 → 报告前先 /benchmark-checklist",
+    "当 diff 准备好接受攻击 → /interrogate"
+   ],
+   "sources": [
+    "指南第 6 章：验证结果（L1-29）",
+    "指南第 6 章：数字与验证 skill（L31-94）",
+    "poteto-mode SKILL.md：Prove It Works（L64-68）"
+   ]
+  },
+  "deploy": {
+   "principle": "pstack 的发布步骤止步于**合并**：开一个就绪的 PR，把它推进到可合并状态，然后只落地==连续通过验证的运行==。它绝不自己合并。",
+   "when": [
+    "当工作已验证、你要开 PR → 你正处于部署阶段：Opening a PR playbook",
+    "当 PR 有冲突、审查意见或 CI 变红 → /poteto-mode babysit this PR",
+    "当你准备落地一个提交栈 → /poteto-mode land the stack（Shipping playbook）"
+   ],
+   "gap": "没有部署、放量、回滚或上线后监控类 skill。Babysit 与 Shipping 都止步于合并。",
+   "sources": [
+    "指南第 6 章：开 PR、Babysit、Shipping（L96-128）",
+    "opening-a-pr playbook（L5-34）",
+    "babysit playbook（L7-23）",
+    "shipping playbook（L7-15）"
+   ]
+  },
+  "maintain": {
+   "principle": "未覆盖。pstack **没有**上线后看日志、指标或报错的 skill，也没有把经验反哺到下一次规划的 skill。",
+   "when": [
+    "当你需要盯着生产并回环到计划 → pstack 在这个阶段没有任何东西"
+   ],
+   "gap": "监控、事故分诊、指标复盘，以及回环到计划的链路，全都没有。pstack 最接近的思路是关于 agent harness 而非产品的：见随时可用区的「持续改进 pstack」（/maintain-verification-skill、/correct、/reflect）。",
+   "sources": [
+    "pstack 指南目录",
+    "指南第 9 章：让它成为你的（harness 维护，不是产品维护）（L1-50）"
+   ]
+  }
+ },
+ "cats": {
+  "learn-code": {
+   "blurb": "只读：它现在如何工作、为什么长成这样，以及一份平实的讲解。",
+   "principle": "绝不编辑你没有追踪过的代码。==先懂机制，再懂历史==，最后给出一份平实的讲解。",
+   "when": [
+    "当你必须修改不认识的代码 → 从 how 开始",
+    "当某个数字或选择看起来很随意 → 从 why 开始（或先 why 再 how）",
+    "当你必须真正理解一个 PR 或子系统 → 从 teach 开始，它替你跑 how 和 why"
+   ],
+   "chainWhy": "Investigation playbook 先跑 how，遇到动机类问题再加 why（investigation.md:7）。指南配方说先懂机制、再懂历史（指南第 10 章 L9-13），同时允许在你怀疑历史能解释混乱时先跑 why（指南第 3 章 L35）。teach 建在 how 和 why 之上，把两者织成一份讲解（teach SKILL.md:11）。",
+   "sources": [
+    "investigation playbook（L5-14）",
+    "指南第 3 章 /how 与 /why（L19-35）",
+    "指南第 3 章 /teach（L37-51）",
+    "指南第 10 章：理解一个子系统（L7-13）",
+    "teach SKILL.md（L11）"
+   ]
+  },
+  "plan-big-job": {
+   "blurb": "当标准 playbook 都不合适时，设计一份专属 playbook 和决策日志。",
+   "principle": "pstack 用代码规划，不用文档。面对大型或需要离开的工作，它会==设计一份定制、可审计的 playbook==，并记录每个决策，让审查者日后能跟上。",
+   "when": [
+    "当内置 playbook 都不合适 → 从 figure-it-out 开始",
+    "当你要离开、稍后再审查 → 从 figure-it-out 开始；它维护 show-me-your-work 日志",
+    "当你只需要长任务的一份日志 → 单用 show-me-your-work"
+   ],
+   "chainWhy": "poteto-mode 会把大型、横切或需要离开的工作路由给 figure-it-out，即使更窄的 playbook 也够用（poteto-mode SKILL.md:123），figure-it-out 再通过 show-me-your-work 记录运行过程（figure-it-out SKILL.md:46）。中途它会为单向门决策调用 architect 和 arena（figure-it-out SKILL.md:30），而那属于设计阶段。",
+   "sources": [
+    "poteto-mode SKILL.md：无匹配回退（L123）",
+    "poteto-mode SKILL.md：决策轨迹（L36）",
+    "figure-it-out SKILL.md（L30、L46）",
+    "指南第 2 章：让它继续跑（L117-125）",
+    "指南第 7 章：过夜契约与循环（L18-56）"
+   ]
+  },
+  "settle-shape": {
+   "blurb": "先让草图竞争，再做对抗性审查，然后代码才落定。",
+   "principle": "只试一次，就会锁定模型最先想到的形态。==从调用方的角度画草图，让方案竞争，然后攻击==选中的设计。",
+   "when": [
+    "当新代码跨过函数边界 → 从 architect 开始",
+    "当一次尝试就会锁定错误的形态（一个命名、一种格式、一个算法）→ 从 arena 开始",
+    "当争议设计很难回退 → architect，上线前再 interrogate"
+   ],
+   "chainWhy": "architect 先用 how 和 why 打底，然后跑 arena 让草图竞争（architect SKILL.md；指南第 4 章 L15）。设计阶梯的终点是：争议设计先 architect，上线前再 interrogate（指南第 4 章 L128）。官方 mermaid 图展示同一块面板：task -> candidates -> cross-judge -> pick a base -> graft -> verify（指南第 4 章 L33-46）。interrogate 也会出现在测试阶段，攻击完成的 diff。",
+   "sources": [
+    "指南第 4 章 /architect 与 /arena（L9-31）",
+    "指南第 4 章：官方设计面板 mermaid 图（L33-46）",
+    "指南第 4 章 /interrogate（L63-71）",
+    "指南第 4 章：设计阶梯（L119-131）",
+    "architect SKILL.md"
+   ]
+  },
+  "write-it": {
+   "blurb": "先写失败的测试，再做修复，代码遵守类型规则。",
+   "principle": "先说你观察到了什么，让 playbook 去索要证据。测试便宜时写下==最小的失败测试==，然后做最小的修复。",
+   "when": [
+    "当 bug 有便宜的本地测试路径 → 从 tdd 开始",
+    "当任务涉及 `.ts` 或 `.tsx` → typescript-best-practices",
+    "当写功能或重构 → poteto-mode playbook 决定步骤；tdd 保持可选"
+   ],
+   "chainWhy": "Bug fix playbook 在修复前先安排失败复现，并在有便宜测试路径时指向 tdd（bug-fix.md:11）。typescript-best-practices 按路径生效，编辑 TypeScript 时加载（指南第 5 章 L53-55）。两者的先后顺序是推断的：任何来源里它们都不按固定顺序触发。",
+   "sources": [
+    "bug-fix playbook（L11-12）",
+    "指南第 5 章 /tdd 与 TypeScript 规则（L43-55）",
+    "feature playbook（L5-17）",
+    "refactoring playbook（L7-14）",
+    "tdd SKILL.md（L17）"
+   ]
+  },
+  "clean-diff": {
+   "blurb": "提交与审查前，清掉 AI 残留和多余注释。",
+   "principle": "一份满是解说性注释和防御性死代码的 diff，读起来就像没做完。==先清代码，再清注释，然后才审查。==",
+   "when": [
+    "当你正要提交 AI 写的代码 → 从 deslop 开始",
+    "当 diff 要送去审查 → no-comments（别让审查者替你读它们）",
+    "当 diff 显得臃肿 → 提交前就说 deslop it，而不是审查之后"
+   ],
+   "chainWhy": "poteto-mode：提交前跑 deslop，审查前跑 no-comments（poteto-mode SKILL.md:28-29）。Opening a PR playbook 重复了同样的顺序（opening-a-pr.md:9）。文字清理（unslop）在随时可用的写作区。",
+   "sources": [
+    "poteto-mode SKILL.md：提交前 / 审查前（L28-29）",
+    "opening-a-pr playbook（L9）",
+    "指南第 5 章：提交前清理（L57-81）",
+    "no-comments SKILL.md（L19）"
+   ]
+  },
+  "prove-real": {
+   "blurb": "先有脚本化的方式驱动应用，再同时派出多个验证员。",
+   "principle": "agent 需要一种**脚本化的方式来驱动你的应用**。一旦有了，就==按功能扇出验证员==。",
+   "when": [
+    "当没有任何东西能证明应用能跑 → 从 create-verification-skill 开始",
+    "当 verify skill 可用、你想要一次全面检查 → swarm，功能地图里每个条目一个 worker"
+   ],
+   "chainWhy": "create-verification-skill 写出 verify-<app> skill 和功能地图（指南第 6 章 L51-61）。一旦可用，swarm 就能按功能地图条目拆分一次全面检查（指南第 6 章 L73）。setup-pstack 会一次性提供这个验证 skill（setup-pstack SKILL.md:72-74）。之后用 maintain-verification-skill 保持它诚实（随时可用，持续改进 pstack）。",
+   "sources": [
+    "指南第 6 章：先造验证 skill，再 swarm（L51-73）",
+    "create-verification-skill SKILL.md",
+    "swarm SKILL.md",
+    "指南第 1 章：验证 offer（L31-39）"
+   ]
+  },
+  "vet-change": {
+   "blurb": "这会弄坏什么，这个提速是不是真的。",
+   "principle": "在你信任一个小 diff 或一个测量数字之前，==证明它之所以安全的那一个事实==。",
+   "when": [
+    "当一个小 diff 让你不放心 → 从 blast-radius 开始",
+    "当你测出提速或回退 → 报告前先 benchmark-checklist"
+   ],
+   "chainWhy": "指南第 6 章先介绍 blast-radius（L29），再介绍 benchmark-checklist（L31）。两个 skill 相互独立，这个顺序只是指南的阅读顺序。poteto-mode 在报告任何数字前都会跑 benchmark-checklist（poteto-mode SKILL.md:31），Perf issue 和 Hillclimb playbook 也各自运行它。",
+   "sources": [
+    "指南第 6 章 /blast-radius 与 /benchmark-checklist（L29-49）",
+    "poteto-mode SKILL.md：benchmark-checklist（L31）",
+    "perf-issue playbook（L5-6）"
+   ]
+  },
+  "attack-diff": {
+   "blurb": "多个模型审查完成的 diff，然后一轮严厉的可维护性审查。",
+   "principle": "不同的模型有不同的盲区。==两个模型各自独立提出同一个发现，就值得行动。==",
+   "when": [
+    "当 diff 准备好接受攻击 → 从 interrogate 开始",
+    "当你想要一次严厉的可维护性审计 → thermo-nuclear-code-quality-review"
+   ],
+   "chainWhy": "打开 PR 的子 agent 会跑 interrogate、deslop 和 no-comments（opening-a-pr.md:34）。poteto-mode 在上线前对争议设计跑 interrogate（poteto-mode SKILL.md:24）。thermo-nuclear-code-quality-review 是 Claude 移植版独有的附加项，任何 playbook 都不引用它，所以它在 interrogate 之后的槽位是推断的。",
+   "sources": [
+    "指南第 4 章 /interrogate（L63-71）",
+    "opening-a-pr playbook（L34）",
+    "poteto-mode SKILL.md：争议设计（L24）",
+    "thermo-nuclear-code-quality-review SKILL.md（pstack-claude）"
+   ]
+  },
+  "merge-ready": {
+   "blurb": "让 PR 好读，然后推进到可合并状态。",
+   "principle": "PR 一打开就开始积累阻塞项。==先冲突，再审查线程，再 CI==，所有修复合并成一次 push。",
+   "when": [
+    "当你想让审查者快速读懂 PR → 从 make-pr-easy-to-review 开始",
+    "当 PR 已打开、需要人盯 → 从 babysit 开始",
+    "当有合并冲突 → fix-merge-conflicts",
+    "当你需要审查状态 → get-pr-comments",
+    "当 CI 变红 → fix-ci"
+   ],
+   "chainWhy": "Babysit 按顺序处理阻塞项：冲突、然后审查线程、然后 CI（babysit.md:11）。Claude 移植版的 babysit skill 委托给 fix-merge-conflicts、fix-ci 和 get-pr-comments（babysit SKILL.md:31-33；它把 CI 列在评论前，而 playbook 把线程列在 CI 前，所以采用 playbook 的顺序）。Opening a PR 从不自己启动 babysit（opening-a-pr.md:32）。没有 playbook 引用 make-pr-easy-to-review，把它放在 babysit 之前是推断。",
+   "sources": [
+    "babysit playbook（L7-23）",
+    "opening-a-pr playbook（L32）",
+    "指南第 6 章：开 PR 与 Babysit（L96-118）",
+    "babysit SKILL.md（pstack-claude，L31-33）",
+    "make-pr-easy-to-review SKILL.md（pstack-claude）",
+    "shipping playbook（L7-15）"
+   ]
+  }
+ },
+ "any": {
+  "router": {
+   "blurb": "大门。先输入它，它会挑 playbook 并调用其他 skill。"
+  },
+  "setup": {
+   "blurb": "安装、按角色挑模型、找到对的 skill。"
+  },
+  "catchup": {
+   "blurb": "重建上下文、总结会话或你的提交、把回复复述成大白话。"
+  },
+  "writing": {
+   "blurb": "适用于回复、文档、PR 文本和提交信息的文字规则。"
+  },
+  "improve": {
+   "blurb": "把经验教训和重复错误变成 skill 修改和强制检查；让验证 skill 保持诚实。"
+  },
+  "extras": {
+   "blurb": "主工作流之外的一个 Cursor 专属助手。"
+  },
+  "principles-simple": {
+   "blurb": "做更少、删更多、让人容易读懂。"
+  },
+  "principles-shape": {
+   "blurb": "先想结构和用户，再想逻辑。"
+  },
+  "principles-structure": {
+   "blurb": "状态、校验和类型放哪里；重试与并发之下依然安全。"
+  },
+  "principles-proof": {
+   "blurb": "检查真实的东西、测行为、追根因、核查数字。"
+  },
+  "principles-agents": {
+   "blurb": "保护上下文、保持推进、造工具、沉淀经验。"
+  }
+ },
+ "stageSub": {
+  "plan": "阶段 1",
+  "design": "阶段 2",
+  "build": "阶段 3",
+  "test": "阶段 4",
+  "deploy": "阶段 5",
+  "maintain": "阶段 6"
+ }
+}

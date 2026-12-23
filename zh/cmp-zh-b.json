@@ -1,0 +1,253 @@
+{
+  "run-the-plan": {
+    "topic": "执行已批准的计划",
+    "aspects": {"When": "何时使用", "Strict": "严格度", "Steps": "步骤", "Asks you?": "是否询问你", "Output": "产出", "Calls": "调用", "Speed": "速度", "Edge": "独到之处"},
+    "values": {
+      "When": {"pstack": "许多 ==helper== 同时出动", "mattpocock": "计划已切成 ==ticket==", "superpowers": "计划里任务 ==彼此独立=="},
+      "Strict": {"pstack": "拿不出 ==证据== 就算缺失", "mattpocock": "==顺序== 先行，审查收尾", "superpowers": "每个任务后都 ==审查=="},
+      "Steps": {"pstack": "计划、派发、==收集==、汇报", "mattpocock": "建分支、构建、==合并==、审查", "superpowers": "每个任务：==构建==、审查、修复"},
+      "Asks you?": {"pstack": "==不问==，只交报告", "mattpocock": "==完全不== 打断你", "superpowers": "只有 ==四种原因== 才停"},
+      "Output": {"pstack": "一张 ==结果== 表", "mattpocock": "一条 ==共享分支== + PR", "superpowers": "==进度日志== 加分支"},
+      "Calls": {"pstack": "普通 ==helper== agent", "mattpocock": "先 ==tdd== 再 code-review", "superpowers": "==worktree== 搭建、分支收尾"},
+      "Speed": {"pstack": "同时全开，==烧钱==", "mattpocock": "==许多== ticket 并行", "superpowers": "==昂贵==，每个都换新 helper"},
+      "Edge": {"pstack": "多个 helper ==赛跑== 同一任务", "mattpocock": "每张 ticket 有 ==独立副本==", "superpowers": "5 轮后 ==继续前进=="}
+    },
+    "details": {
+      "When": {
+        "pstack": "用于同时派出许多 helper agent：各自领一部分工作，或全部做同一件事。例：5 个 helper 各检查你应用的一个不同目录。",
+        "mattpocock": "在 /to-spec 和 /to-tickets 写好计划并切成 ticket 之后使用。例：GitHub 上 8 张 ticket，其中一些必须等其他完成。",
+        "superpowers": "用于任务之间几乎没有依赖的计划；纠缠在一起的任务要用别的办法。例：「加登录」「加登出」「加密码重置」可以各自单独构建。"
+      },
+      "Strict": {
+        "pstack": "每个 helper 必须报告 PASS、ISSUES 或 BLOCKED 并出示证据。没有证据一律记为缺口，绝不算通过。例：某 helper 忘了说自己检查的是哪个 commit，于是被重发一次。",
+        "mattpocock": "ticket 按链接关系允许的顺序构建，全部完成后再跑一次 code-review。例：ticket 3 要等 ticket 1 完成。",
+        "superpowers": "每个任务完成后、下一个开始前，由一名全新审查者检查它是否符合计划、构建是否良好。例：审查者说不合格，构建者修复，审查者只复查那一处修复。"
+      },
+      "Steps": {
+        "pstack": "它先定义「完成」长什么样，同时启动全部 helper，汇总各自发现，最后交回一张表。例：5 个 helper 出发，回来 1 份总结。",
+        "mattpocock": "它建一条共享分支，构建每张就绪的 ticket、并入共享分支、启动因此解锁的 ticket，最后整体审查。例：ticket 1 完成，ticket 3 就能开工。",
+        "superpowers": "构建者做任务，审查者检查，最多给五轮修复；结尾再做一次覆盖全部内容的终审。例：从第 4 轮修复起，它换更强的 AI 模型。"
+      },
+      "Asks you?": {
+        "pstack": "运行期间它不停下来问你任何事。它等 helper、交回一份报告。例：你启动它、走开，稍后回来读那张表。",
+        "mattpocock": "它全程不和你确认。如果你的配置需要，第一张 ticket 落地后它会开一个 draft PR。例：你只在最后看一眼 PR。",
+        "superpowers": "它只为四种事停：不可撤销的操作、涉及安全的操作、会伸出自己目录之外的操作（如 push 或发布）、或计划烂到没法猜。例：force-push 之前它会问。"
+      },
+      "Output": {
+        "pstack": "一张简短的结果表：每个问题一行并附证据，外加缺口清单。例：「4 PASS，1 ISSUES」。",
+        "mattpocock": "整个 spec 最终建成在一条分支上，每张 ticket 都已关闭。例：名为 feature/spec-42 的分支，随时可审。",
+        "superpowers": "一份进度文件，记录每个任务、它自己拍板的每个决策、每次 commit，外加一条已审查的分支。例：一行「Task 3: complete」。"
+      },
+      "Calls": {
+        "pstack": "每个 helper 都是后台运行的通用 AI agent，各有自己的代码副本或输出目录。例：helper 2 只写自己的目录。",
+        "mattpocock": "每个构建者用 tdd skill 构建自己的 ticket，完工的分支再过 code-review skill。例：一名构建者随后修掉审查发现的全部问题。",
+        "superpowers": "搭建用 using-git-worktrees skill，收尾用 finishing-a-development-branch skill。例：它从一份独立的代码副本开始。"
+      },
+      "Speed": {
+        "pstack": "所有 helper 同时运行，成本随派发数量增长。例：5 个 helper 大约用 5 倍 token。",
+        "mattpocock": "每张就绪的 ticket 同时开工，各在自己的代码副本里。例：ticket 1 和 2 并肩构建。",
+        "superpowers": "每个任务都配全新的构建者和审查者；它的姊妹 skill executing-plans 用一个会话做完，更省。例：10 个任务约等于 20 次 helper 运行。"
+      },
+      "Edge": {
+        "pstack": "多个 helper 做同一件事，由你预先设定的规则挑出赢家：最先通过、全部排名、或多轮取优。例：三个 AI 模型各试同一个 bug 修复。",
+        "mattpocock": "每个构建者在自己的分支和自己的代码副本里工作，由另一个 helper 把成果并回去。例：两个构建者永远不会共用同一份副本。",
+        "superpowers": "五轮修复后，它对每个遗留问题拍板并继续。例：小问题写进进度日志留待日后。"
+      }
+    },
+    "pick": {"pstack": "多路赛跑的工人", "mattpocock": "看板上的 ticket 图", "superpowers": "每个任务都换新审查者"},
+    "bestWhy": "一次构建互锁的 ticket，落在同一条分支",
+    "cases": [
+      {"case": "ticket 在看板上", "winner": "mattpocock", "why": "每张 ticket 独立副本，最后一次审查"},
+      {"case": "每个任务设质量关卡", "winner": "superpowers", "why": "上一个检查通过才做下一个"},
+      {"case": "对比竞争性方案", "winner": "pstack", "why": "同一任务多次尝试，规则挑赢家"},
+      {"case": "长时间无人值守的运行", "winner": "superpowers", "why": "从不等待；把决策写下来"},
+      {"case": "大量并行检查", "winner": "pstack", "why": "拆分任务，一份带证据的报告"}
+    ],
+    "sources": ["pstack swarm", "mattpocock implement-spec", "superpowers subagent-driven-development", "mattpocock implement", "superpowers executing-plans", "superpowers dispatching-parallel-agents"]
+  },
+  "code-review": {
+    "topic": "审查一次改动",
+    "aspects": {"When": "何时使用", "Strict": "严格度", "Steps": "步骤", "Asks you?": "是否询问你", "Reviewers": "审查者", "Cost": "成本", "Output": "产出", "Edge": "独到之处"},
+    "values": {
+      "When": {"pstack": "==高风险== 或有争议的改动", "mattpocock": "某个 ==起点== 之后的全部改动", "superpowers": "==每个任务== 之后", "impeccable": "一个 ==界面== 长什么样"},
+      "Strict": {"pstack": "多个模型，==一位裁判==", "mattpocock": "两次 ==独立== 检查", "superpowers": "问题按严重度 ==排序==", "impeccable": "每项 ==打分== 0 到 4"},
+      "Steps": {"pstack": "定范围、定目标、==齐发==、裁决", "mattpocock": "钉住起点、找 spec、==两路检查==、报告", "superpowers": "拿 ID、==派发==、修复", "impeccable": "两次 ==盲评==、合并、追问"},
+      "Asks you?": {"pstack": "只在 ==目标不清== 时", "mattpocock": "问 ==起点== 和 spec", "superpowers": "==没有== 问题问你", "impeccable": "报告后 ==追问 2-4 个=="},
+      "Reviewers": {"pstack": "==四== 个不同 AI 模型", "mattpocock": "==两== 个 helper，各管一摊", "superpowers": "==一== 名全新审查者", "impeccable": "==两== 个独立 helper"},
+      "Cost": {"pstack": "==最高==：四个模型", "mattpocock": "==中等==：两个 helper", "superpowers": "==最低==：一名审查者", "impeccable": "==重==：浏览器加扫描器"},
+      "Output": {"pstack": "裁决，==不改代码==", "mattpocock": "两份 ==报告==，一份汇总", "superpowers": "夸奖、==问题==、结论", "impeccable": "报告 + ==存档副本=="},
+      "Edge": {"pstack": "模型 ==一致== 的发现最有分量", "mattpocock": "内置 ==code smell== 清单", "superpowers": "列出自己 ==跳过== 了什么", "impeccable": "只评设计，==不评代码=="}
+    },
+    "details": {
+      "When": {
+        "pstack": "当人们对一次改动有分歧、或出错代价很高时使用。它的原话是「找出盲点」和「把它撕开」。例：发布会重试失败支付的新代码之前。",
+        "mattpocock": "你指定一个起点（commit、分支或 tag），它审查其后的一切。例：开 PR 前「review everything since main」。",
+        "superpowers": "计划中每个任务后都强制执行；大功能之后、代码进 main 之前也要用。例：5 个任务完成第 2 个，所以任务 3 之前先审查。",
+        "impeccable": "它评判一个屏幕的观感和使用体验，不管代码是否正确。例：「critique 设置弹窗」，或给你主页的链接。"
+      },
+      "Strict": {
+        "pstack": "几个不同的 AI 模型审查同一改动，然后主 agent 整理发现并剔除吹毛求疵。例：一个模型标记某处缺检查，主 agent 细看后驳回。",
+        "mattpocock": "它把 Standards（是否守团队规则）和 Spec（是否做了要求的事）分开评判，绝不混淆两份结果。例：代码可以全合规却做错了事：一项过、一项挂。",
+        "superpowers": "每个问题标注 Critical、Important 或 Minor，Critical 和 Important 必须先修才能继续。例：缺加载条是 Important；一个来历不明的数字是 Minor。",
+        "impeccable": "十项易用性检查各打 0 到 4 分，十项都适用时总分满分 40。例：「防止用户犯错」得 1 分，于是进入优先修复清单。"
+      },
+      "Steps": {
+        "pstack": "它选定改动、写一段关于用途的说明、同时启动全部审查者、合并发现，再分入四堆。例：改动是你分支上的全部内容，目标是「支付失败时重试」。",
+        "mattpocock": "它核实起点真实存在、找到 spec 和团队规则、同时跑两个 helper，然后并排展示两份报告。例：它从一条 commit message 指向的 issue #45 里找到 spec。",
+        "superpowers": "它抓取起点和终点的 commit ID、填表、派一名审查者，然后按反馈行动。例：起点 a7981ec，终点 3df7661。",
+        "impeccable": "一名 helper 审设计，另一名跑问题扫描器，彼此看不到对方的工作。然后主 agent 写一份报告并向你提问。例：扫描器标出难以阅读的灰色文字。"
+      },
+      "Asks you?": {
+        "pstack": "只有当它判断不出改动的意图时才问。它从不亲自改你的代码。例：一条没有 commit message 也没有 PR 描述的分支。",
+        "mattpocock": "如果你没给起点、或它找不到 spec，它就问你。例：你说「审查我的分支」，它问要和哪个 commit 对比。",
+        "superpowers": "这个 skill 从不停下来问你；主 agent 决定修什么，还可以反驳。例：审查者要求重命名某函数，agent 拿出测试证明没问题并拒绝。",
+        "impeccable": "报告之后，它问先修什么、这次做多少。发现的前列问题不足 3 个时才可跳过。例：「只修前 3 个，还是全部修？」"
+      },
+      "Reviewers": {
+        "pstack": "默认 Opus、Fable、Sonnet 和 Haiku 拿到同一套指令，价值来自它们思考方式的差异。例：你可以在设置文件里改这份名单。",
+        "mattpocock": "一个 helper 管 Standards，一个管 Spec，并排进行，谁也不影响谁。例：Standards helper 从不看到 Spec helper 的笔记。",
+        "superpowers": "一名 helper 只拿到 commit 范围、简短摘要和计划，绝不知道你的会话历史，甚至被叮嘱不要再派审查者。例：它只审 a7981ec 到 3df7661，此外一无所知。",
+        "impeccable": "一名 helper 审设计，另一名跑问题扫描器，条件允许时还会在浏览器里打开真实页面。例：如果拆不开工作，报告必须以 DEGRADED 警告开头。"
+      },
+      "Cost": {
+        "pstack": "四次审查运行加一轮裁决，成本最高、耗时最长（依步骤推断）。例：错过一个 bug 会很疼时，值得。",
+        "mattpocock": "两个 helper，报告各不超过 400 词，外加一轮汇总（推断）。例：在每个分支上都跑一遍也没负担。",
+        "superpowers": "一名 helper 加几条 git 命令（推断）。例：便宜到每个任务之后都能跑。",
+        "impeccable": "两个 helper、一次代码扫描、一次浏览器检查、一份存档报告、一份分数历史（推断）。例：留给真正重要的屏幕。"
+      },
+      "Output": {
+        "pstack": "一份分成 Act On、Consider、Noted、Dismissed 的报告，外加一张模型意见一致点的地图。它从不改你的代码。例：「Act On：某调用没有超时限制，4 个模型中 3 个提出」。",
+        "mattpocock": "一节 Standards、一节 Spec，原文保留，各配一行汇总。例：「Standards：3 条发现。Spec：1 条发现，缺输入校验」。",
+        "superpowers": "先说好话，再按从重到轻列问题，最后给「能否继续」的结论。例：「Important：没有加载条。可以继续。」",
+        "impeccable": "聊天里给分数表、前列问题和假用户红旗；另在 .impeccable/critique/ 存档。例：分数历史如 24、28、32（满分 40）。"
+      },
+      "Edge": {
+        "pstack": "两个或以上模型各自独立发现的问题是强信号。例：三个模型同时标记同一处时序 bug，于是进 Act On。",
+        "mattpocock": "即使团队没写规则，它也检查 12 类经典混乱代码信号，但团队自己的规则优先。例：它只说「可能存在 Feature Envy」，从不硬报错。",
+        "superpowers": "审查者会把因跑题而没查的东西写下来，不让任何事无声消失。例：「跳过：数据库变更时序，不在计划内」。",
+        "impeccable": "它评判外观、流程和易用性，扫描器标出已知设计问题。它不会告诉你逻辑对不对。例：它抓住难读的灰色文字，抓不住算错的总价。"
+      }
+    },
+    "pick": {"pstack": "多模型拆解", "mattpocock": "规则与 spec 双查", "superpowers": "快速新眼检查", "impeccable": "审查界面"},
+    "bestWhy": "对照 spec 和规则检查代码",
+    "cases": [
+      {"case": "大型高风险改动", "winner": "pstack", "why": "多个模型抓盲点"},
+      {"case": "针对某张 ticket 的 PR", "winner": "mattpocock", "why": "spec 检查抓出做错或漏做的功能"},
+      {"case": "每个小任务之后", "winner": "superpowers", "why": "最便宜：一名新审查者、两个 commit ID"},
+      {"case": "单人快速把把关", "winner": "superpowers", "why": "一名审查者，零搭建，零提问"},
+      {"case": "打磨一个 UI 屏幕", "winner": "impeccable", "why": "给易用性打分，检查真实页面"}
+    ],
+    "sources": ["pstack interrogate", "mattpocock code-review", "superpowers requesting-code-review", "impeccable critique", "pstack thermo-nuclear-code-quality-review（更凶、只看结构的姊妹篇）", "impeccable audit（无障碍与性能检查）"]
+  },
+  "review-feedback": {
+    "topic": "处理 PR 上的审查意见",
+    "aspects": {"When": "何时使用", "Strict": "严格度", "Steps": "步骤", "Asks you?": "是否询问你", "Calls": "调用", "Output": "产出", "Cost": "成本", "Edge": "独到之处"},
+    "values": {
+      "When": {"pstack": "打开的 PR 需要 ==全绿==", "superpowers": "审查意见 ==刚到==" },
+      "Strict": {"pstack": "只修 ==同意== 的意见", "superpowers": "改之前先 ==核实=="},
+      "Steps": {"pstack": "查看、排序、==循环==、汇报", "superpowers": "理解、核实、==答复==、修复"},
+      "Asks you?": {"pstack": "只在 ==设计取舍== 时", "superpowers": "有任何不清就 ==要问=="},
+      "Calls": {"pstack": "==三个== helper skill 加定时器", "superpowers": "==没有== 其他 skill"},
+      "Output": {"pstack": "==可合并== 的 PR 加报告", "superpowers": "核实过的 ==回复==，测过的修复"},
+      "Cost": {"pstack": "==长时间== 运行，持续检查", "superpowers": "==一次== 坐下来就完"},
+      "Edge": {"pstack": "会回复，==从不瞎猜==", "superpowers": "先做 ==YAGNI== 检查"}
+    },
+    "details": {
+      "When": {
+        "pstack": "PR 已打开，你想让它一路推到可合并状态，中途不再来问你。例：CI 检查挂着红灯，两位审查者留了意见。",
+        "superpowers": "意见进来了，你必须先决定怎么处理，再动任何代码。例：审查者说「删掉旧的代码路径」。"
+      },
+      "Strict": {
+        "pstack": "它修自己同意的意见，在判断题上回复而不是瞎猜。它从不跳过 hooks，也从不为了让测试变绿而改测试的预期值。例：除非行为真的变了，否则它不会把「expect 5」改成「expect 6」。",
+        "superpowers": "它先拿每条建议对照真实代码，错了就带着理由反驳。不说「You're absolutely right!」。例：它读代码后发现那个「未使用」的函数其实还在被需要。"
+      },
+      "Steps": {
+        "pstack": "它读 PR，先修冲突、再修挂掉的检查、再回意见，按定时器复查，全绿才停，然后汇报。例：它用「gh pr checks」一直等到检查结束。",
+        "superpowers": "它复述要求、对照真实代码验证、做判断、回复，然后一次修一项。例：一次搜索显示没人调用某个 endpoint，于是它建议删掉。"
+      },
+      "Asks you?": {
+        "pstack": "修复逼出设计取舍、要在他人使用的分支上 force-push、或 review bot 报出安全或数据警告时，它才问。其余时候继续。例：「重试逻辑放应用里还是服务端？」",
+        "superpowers": "只要有一项不清楚，它就停下来先问，再动手。例：「第 1、2、3、6 项我懂；第 4、5 项需要你说清楚。」"
+      },
+      "Calls": {
+        "pstack": "它调用 fix-ci、fix-merge-conflicts 和 get-pr-comments 三个 skill，外加循环定时器和 gh 命令行工具。例：挂掉的检查被转交给 fix-ci。",
+        "superpowers": "它单打独斗，靠搜索、测试和判断。例：它搜索代码里调用某 endpoint 的地方。"
+      },
+      "Output": {
+        "pstack": "一个检查全绿、没有冲突的 PR，外加一份报告：修了什么、跳过了哪些意见及原因、各 commit ID。例：「跳过：重命名建议，不知道他们想要什么名字」。",
+        "superpowers": "简短、就事论事的回复，以及逐一验证过的修复。例：「已核实：应用仍支持旧系统，所以旧代码必须保留。」"
+      },
+      "Cost": {
+        "pstack": "它可以循环，等待审查者时每 20 到 30 分钟查一次，三轮修复失败后停止。三轮停机写在 skill 里；成本是推断。例：它整夜盯着你的 PR。",
+        "superpowers": "它是普通会话里回应反馈的一套做法，不是看护进程（推断）。例：你把意见贴进来，它处理完，结束。"
+      },
+      "Edge": {
+        "pstack": "遇到判断题，它不动代码，回复自己本会怎么做。它还把 review bot 的意见分成修复、驳回或追问。例：bot 标记安全风险，它来问你。",
+        "superpowers": "在构建审查者想要的「正经」功能之前，它先搜索真实用途，并主动提出删除没人用的代码。例：没有东西调用 stats endpoint，它就问「要删掉吗？」"
+      }
+    },
+    "pick": {"pstack": "把 PR 护送到合并", "superpowers": "逐条核实意见"},
+    "bestWhy": "CI、冲突、意见一并处理",
+    "cases": [
+      {"case": "CI 红灯外加冲突", "winner": "pstack", "why": "按顺序修冲突、检查、意见"},
+      {"case": "审查者的建议看起来不对", "winner": "superpowers", "why": "先查代码，拿证据反驳"},
+      {"case": "整夜等审查者", "winner": "pstack", "why": "定时器循环直到全绿"},
+      {"case": "审查者要求加额外功能", "winner": "superpowers", "why": "先确认真有人用再动手"},
+      {"case": "单人项目，意见清单含糊", "winner": "superpowers", "why": "先停下来问，再猜"}
+    ],
+    "sources": ["pstack babysit", "superpowers receiving-code-review"]
+  },
+  "prove-it-works": {
+    "topic": "说「完成」之前先证明它能跑",
+    "aspects": {"When": "何时使用", "Strict": "严格度", "Steps": "步骤", "Output": "产出", "Failing checks": "失败检查", "Cost": "成本", "Edge": "独到之处"},
+    "values": {
+      "When": {"pstack": "说 ==完成== 之前", "superpowers": "说 ==任何==「能跑」之前"},
+      "Strict": {"pstack": "检查 ==真实结果==", "superpowers": "==没证据== 就不许声称"},
+      "Steps": {"pstack": "亲眼看，然后 ==写成脚本==", "superpowers": "挑命令、运行、读输出、==核对==、再开口"},
+      "Output": {"pstack": "一份 ==可复跑== 的脚本", "superpowers": "声称加 ==亮出的证据=="},
+      "Failing checks": {"pstack": "==对== 的失败方式", "superpowers": "==撤销== 修复，看它变红"},
+      "Cost": {"pstack": "==较高==：要写脚本", "superpowers": "==低==：跑一条命令"},
+      "Edge": {"pstack": "连 ==过程== 也检查", "superpowers": "禁用 ==「should」「probably」=="}
+    },
+    "details": {
+      "When": {
+        "pstack": "工作建成之后、你宣布完成之前使用。例：你改了登录表单，想在汇报前确认它能跑。",
+        "superpowers": "任何声称工作完成之前都要用；commit、PR、下一个任务、把工作交给别的 agent 之前也要用。例：在 PR 里写「tests pass」之前。"
+      },
+      "Strict": {
+        "pstack": "看真实结果，不看替身——存档副本、文件的修改时间、「能编译」都不算。例：打开正在运行的应用，而不是信构建日志。",
+        "superpowers": "除非本条消息里真跑过检查，否则不许说某东西能用。例：真跑测试之前，「现在应该能过」是被禁的说法。"
+      },
+      "Steps": {
+        "pstack": "自己读真实值，然后写一个小脚本重复同一检查。例：一个打开线上页面、核对返回结果的脚本。",
+        "superpowers": "按顺序五步：挑出能证明它的命令、完整运行、读全部输出、核对相符、然后开口。例：跑 npm test，看到 34/34 通过，然后说「tests pass」。"
+      },
+      "Output": {
+        "pstack": "一份每次运行结果都相同的脚本，审查者可以复跑，不必信你一面之词。例：verify.sh 打印 PASS 或精确差异。",
+        "superpowers": "每句「能跑」都附带支撑它的命令结果。例：「构建通过，exit code 0」，并亮出那一行。"
+      },
+      "Failing checks": {
+        "pstack": "失败检查只有按你预测的原因失败才算数，而不是因为某处崩了。例：引用真实差异「Extra items in the right set」，而不只是那一行失败。",
+        "superpowers": "对回归测试：撤销修复、看着测试变红、再把修复放回去。例：移除你的空值检查，看新测试亮红灯。"
+      },
+      "Cost": {
+        "pstack": "写一个可复用的脚本当下更费力，但每次重跑都在回本（推断）。不大的工作就留在本机。例：大型迁移时，把脚本提交进 repo。",
+        "superpowers": "多数时候就是跑已有的测试或构建并读结果（推断）。例：适合每个小任务。"
+      },
+      "Edge": {
+        "pstack": "正确答案可能来自坏掉的路径，所以要交代每个事实的出处。例：确认你读的是保存的文件，不是别人在聊天里贴的文本。",
+        "superpowers": "「should」「probably」「Great, done!」这类词都是红旗，改写说法同样适用。例：什么都没跑就说「looks correct」就违反规则。"
+      }
+    },
+    "pick": {"pstack": "脚本证明真实结果", "superpowers": "对声称硬性叫停"},
+    "bestWhy": "清晰的步骤挡住虚假的「完成」",
+    "cases": [
+      {"case": "上线生产", "winner": "pstack", "why": "对真实结果的可复跑证据"},
+      {"case": "agent 说它做完了", "winner": "superpowers", "why": "检查真实改动，不信汇报"},
+      {"case": "commit 前的快速修复", "winner": "superpowers", "why": "一条命令、读输出、再开口"},
+      {"case": "大迁移事后审查", "winner": "pstack", "why": "审查者可复跑的脚本"},
+      {"case": "写回归测试", "winner": "superpowers", "why": "撤销修复、看它失败、再恢复"}
+    ],
+    "sources": ["pstack principle-prove-it-works", "superpowers verification-before-completion", "pstack create-verification-skill"]
+  }
+}

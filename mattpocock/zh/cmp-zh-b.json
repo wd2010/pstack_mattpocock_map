@@ -1,0 +1,566 @@
+{
+ "diagnosing-bugs": {
+  "topic": "找出并修复 bug",
+  "aspects": {
+   "When": "何时使用",
+   "Strict": "严格度",
+   "Steps": "步骤",
+   "Asks you?": "是否询问你",
+   "Output": "产出",
+   "Calls": "调用",
+   "Best size": "适用规模",
+   "Edge": "独到之处"
+  },
+  "values": {
+   "When": {
+    "pstack": "任何==调试==时刻",
+    "mattpocock": "==疑难==或缓慢的 bug",
+    "superpowers": "任何 bug，==修复之前=="
+   },
+   "Strict": {
+    "pstack": "==轻==规则、无步骤",
+    "mattpocock": "==六阶段==、有理由才可跳",
+    "superpowers": "==零例外==、四阶段"
+   },
+   "Steps": {
+    "pstack": "复现、连问==为什么==、搜同款",
+    "mattpocock": "闭环、收缩、==排猜==、修复",
+    "superpowers": "证据、对照、==单次一猜==、修复"
+   },
+   "Asks you?": {
+    "pstack": "==从不==停下问",
+    "mattpocock": "展示==排好序的猜测==",
+    "superpowers": "==3 次修复失败==后才问"
+   },
+   "Output": {
+    "pstack": "在==根因==修复、处处修复",
+    "mattpocock": "测试 + ==注明病因==",
+    "superpowers": "失败测试，==仅一次==修复"
+   },
+   "Calls": {
+    "pstack": "==无==，只是一种心态",
+    "mattpocock": "先读==项目笔记==",
+    "superpowers": "==测试与核查==技能"
+   },
+   "Best size": {
+    "pstack": "==任意==规模、轻量",
+    "mattpocock": "==疑难==、偶发或缓慢",
+    "superpowers": "==顽固== bug、赶时间"
+   },
+   "Edge": {
+    "pstack": "掩盖式检查就是==创可贴==",
+    "mattpocock": "==打标签==的调试日志",
+    "superpowers": "==3 连败==说明设计有问题"
+   }
+  },
+  "details": {
+   "When": {
+    "pstack": "它是 AI 每次调试时都遵循的背景规则；你不会亲自运行它。例：应用因为一个空值崩溃了。",
+    "mattpocock": "东西坏了、报错、失败或变慢时使用，或你说「诊断」时。例：结算功能二十次里失败一次。",
+    "superpowers": "任何失败测试、线上 bug、慢代码或坏构建都用它，赶时间时尤其要用。例：CI 红了，你想快点打补丁。"
+   },
+   "Strict": {
+    "pstack": "六条短规则，没有固定流程。例：先复现 bug；绝不为隐藏崩溃而新增检查。",
+    "mattpocock": "一套完整流程；只有说明理由才能跳过某个阶段。例：bug 本身已极小时才允许跳过收缩阶段。",
+    "superpowers": "找到真正病因之前不许修复，且每个阶段完成后才进入下一阶段。例：没追踪到坏值的来路就不打补丁。"
+   },
+   "Steps": {
+    "pstack": "让 bug 再次发生，反复追问「为什么？」，然后修掉同一错误的每一处副本。例：在代码里搜出其他文件里同样缺失的检查。",
+    "mattpocock": "先建一个快速的成败检查，收缩样例，排 3-5 个猜测并逐一验证，带着测试修复，再清理。例：一个 2 秒的小脚本，只在 bug 出现时失败。",
+    "superpowers": "读报错，与正常工作的代码对照，一次只验证一个猜测，最后只做一处修复。例：在每个环节记录进出数据，看数据在哪断掉。"
+   },
+   "Asks you?": {
+    "pstack": "它没有确认环节；规则在 AI 工作时自动生效。例：它不打招呼就把崩溃修了。",
+    "mattpocock": "动手验证前，它把自己的猜测排好序给你看，但你不在场它也继续。例：你回一句「#3 我们昨天改过了」，它就把那个猜测提前。",
+    "superpowers": "三次修复都失败后，它停下来和你聊整体设计。例：每次修复都在别处弄坏新东西。"
+   },
+   "Output": {
+    "pstack": "在真正的病因处修复，同一错误出现的每个角落都不放过。例：把所有传空值的地方都修掉，不只一处。",
+    "mattpocock": "一条修复前失败的测试（如果有合适的位置可写），病因写进 commit message。例：「病因：重启后保存的设置文件失效。」",
+    "superpowers": "先一条能重现 bug 的测试，然后只做一处改动。例：不搭车顺手清理。"
+   },
+   "Calls": {
+    "pstack": "它不指向其他技能；它只是一种思维方式。例：它塑造 AI 修崩溃的方式，不带任何额外工具。",
+    "mattpocock": "它先读项目的词汇表和该区域的既往决策笔记。例：它沿用项目里已有的部件命名。",
+    "superpowers": "它用 test-driven-development 技能写失败测试，说「修好了」之前先过 verification-before-completion。例：宣布成功前它重跑测试。"
+   },
+   "Best size": {
+    "pstack": "足够轻，一次快速崩溃也适用。例：空值问题一行修复。",
+    "mattpocock": "bug 只偶发、或什么东西变慢时最强。例：它能把 100 次才出现 1 次的 bug 变得高频出现，方便研究。",
+    "superpowers": "为反复失败和「就快速修一下」的时刻而生。例：你的第二次修复也没奏效。"
+   },
+   "Edge": {
+    "pstack": "「为空就跳过」这类只堵崩溃的检查，是在藏 bug 而不是修 bug。例：应该去查值为什么是空的。",
+    "mattpocock": "每条临时日志都带唯一标签，如 [DEBUG-a4f2]，一次搜索全部定位。例：完工后按标签搜索并删除全部匹配行。",
+    "superpowers": "三连败说明设计错了，不只是猜测错了。例：部件间共享的数据每次都引发新问题。"
+   }
+  },
+  "pick": {
+   "pstack": "修病因，不修症状",
+   "mattpocock": "疑难 bug，紧凑闭环",
+   "superpowers": "步骤严格，不许瞎猜"
+  },
+  "bestWhy": "一套快速可复跑的检查胜过瞎猜",
+  "cases": [
+   {
+    "case": "疑难偶发 bug",
+    "winner": "mattpocock",
+    "why": "闭环、收缩、排好序的猜测"
+   },
+   {
+    "case": "快速崩溃",
+    "winner": "pstack",
+    "why": "修病因，搜同款错误"
+   },
+   {
+    "case": "第三次修复失败",
+    "winner": "superpowers",
+    "why": "三连败：重新审视设计"
+   },
+   {
+    "case": "性能回退",
+    "winner": "mattpocock",
+    "why": "先测速，再定位改动"
+   },
+   {
+    "case": "bug 横跨 CI 与多服务",
+    "winner": "superpowers",
+    "why": "先在每个交接处记日志"
+   }
+  ],
+  "sources": [
+   "pstack principle-fix-root-causes",
+   "mattpocock diagnosing-bugs",
+   "superpowers systematic-debugging",
+   "pstack bug-fix playbook"
+  ]
+ },
+ "implement-spec": {
+  "topic": "执行一份已批准的计划",
+  "aspects": {
+   "When": "何时使用",
+   "Strict": "严格度",
+   "Steps": "步骤",
+   "Asks you?": "是否询问你",
+   "Output": "产出",
+   "Calls": "调用",
+   "Speed": "速度",
+   "Edge": "独到之处"
+  },
+  "values": {
+   "When": {
+    "pstack": "多个==帮手==同时开工",
+    "mattpocock": "计划已切成==工单==",
+    "superpowers": "计划里任务==相互独立=="
+   },
+   "Strict": {
+    "pstack": "拿不出==证据==就算缺失",
+    "mattpocock": "==顺序==先行、评审殿后",
+    "superpowers": "每任务之后==评审=="
+   },
+   "Steps": {
+    "pstack": "规划、派出、==回收==、汇报",
+    "mattpocock": "开分支、施工、==汇流==、评审",
+    "superpowers": "每任务：==施工==、评审、修复"
+   },
+   "Asks you?": {
+    "pstack": "==不问==，只交报告",
+    "mattpocock": "==全程==不停顿确认",
+    "superpowers": "只有==四种==理由"
+   },
+   "Output": {
+    "pstack": "一张==结果==表",
+    "mattpocock": "一条==共享分支== + PR",
+    "superpowers": "==进度日志==加分支"
+   },
+   "Calls": {
+    "pstack": "普通==帮手== agent",
+    "mattpocock": "先 ==tdd== 后 code-review",
+    "superpowers": "==Worktree== 准备、分支收尾"
+   },
+   "Speed": {
+    "pstack": "齐上齐下，==代价高==",
+    "mattpocock": "==多==工单并行",
+    "superpowers": "==昂贵==，每任务全新帮手"
+   },
+   "Edge": {
+    "pstack": "帮手==竞速==同一任务",
+    "mattpocock": "每工单独立==副本==",
+    "superpowers": "5 轮后==自行决断=="
+   }
+  },
+  "details": {
+   "When": {
+    "pstack": "用来同时派出多个帮手 agent。它们各领一部分工作，或全都尝试同一份工作。例：五个帮手各查你应用的一个不同目录。",
+    "mattpocock": "在 /to-spec 和 /to-tickets 写好计划并切成工单之后使用。例：GitHub 上 8 张工单，其中一些必须等其他工单完成。",
+    "superpowers": "计划里的任务几乎互不依赖时使用。纠缠在一起的任务需要另一套打法。例：「加登录」「加登出」「加密码重置」可以各建各的。"
+   },
+   "Strict": {
+    "pstack": "每个帮手必须报告 PASS、ISSUES 或 BLOCKED 并出示证据。没有证据算缺口，绝不算通过。例：帮手忘了说自己核查的是哪个 commit，就被重派一次。",
+    "mattpocock": "工单按链接允许的顺序施工，全部完成后统一跑一次 code-review。例：工单 3 要等工单 1 做完。",
+    "superpowers": "每个任务完成后，先由一位全新评审者核对它符合计划且质量过关，然后才开始下一个任务。例：评审说不行，施工者修，评审只复检那处修复。"
+   },
+   "Steps": {
+    "pstack": "它先定义「完成」长什么样，同时启动所有帮手，汇总各自发现，最后交回一张表。例：5 个帮手出发，1 份总结回来。",
+    "mattpocock": "它建一条共享分支，施工每张就绪工单并汇入共享分支，启动因解锁而就绪的工单，最后整体评审。例：工单 1 完成，工单 3 随之解锁。",
+    "superpowers": "施工者做任务，评审者把关，双方最多五轮修复；收尾时一次终审覆盖全部。例：从修复第 4 轮起切换到更强的 AI 模型。"
+   },
+   "Asks you?": {
+    "pstack": "运行期间它不停下来问你任何事。它等帮手回来，交一份报告。例：你启动后走开，回来看表即可。",
+    "mattpocock": "它全程不停顿找你确认。如果你的配置需要一次，它会在首张工单落地后开一个草稿 PR。例：你只在最后看一眼 PR。",
+    "superpowers": "只有四种情况会停：不可回退的事、涉及安全的事、要伸出自己目录之外的事（如 push 或发布）、计划烂到没法猜的事。例：force-push 之前它会问。"
+   },
+   "Output": {
+    "pstack": "一张简短的结果表：每个问题一行并附证据，外加缺口清单。例：「4 PASS，1 ISSUES」。",
+    "mattpocock": "整份规格最终在一条分支上建成，每张工单都已关闭。例：一条叫 feature/spec-42 的分支，进入待评审状态。",
+    "superpowers": "一份进度文件，列出每个任务、它自行做出的每个决定和每个 commit，外加一条评审过的分支。例：一行「Task 3: complete」。"
+   },
+   "Calls": {
+    "pstack": "每个帮手都是在后台运行的通用 AI agent，各拿一份独立的代码副本或独立的输出目录。例：帮手 2 只写自己的目录。",
+    "mattpocock": "每个施工者用 tdd 技能建自己的工单，完成的分支交给 code-review 技能。例：一位施工者随后修掉评审发现的所有问题。",
+    "superpowers": "它用 using-git-worktrees 技能做环境准备，用 finishing-a-development-branch 技能收尾。例：它在自己那份独立的代码副本里开工。"
+   },
+   "Speed": {
+    "pstack": "所有帮手同时运行，成本随派出数量增长。例：5 个帮手大约用掉 5 倍 token。",
+    "mattpocock": "每张就绪的工单同时开工，各在自己那份代码副本里。例：工单 1、2 并肩施工。",
+    "superpowers": "每个任务都配全新施工者和评审者；它的姊妹技能 executing-plans 在一个会话里全做，成本更低。例：10 个任务约 20 次帮手运行。"
+   },
+   "Edge": {
+    "pstack": "多个帮手尝试同一份工作，由你预先定下的规则挑出胜者：先通过者胜、全体排名，或多轮取优。例：三个 AI 模型各修同一个 bug。",
+    "mattpocock": "每个施工者在自己分支上的独立代码副本里工作，由另一个帮手负责把成果汇回来。例：两个施工者永远不共享同一份副本。",
+    "superpowers": "五轮修复后，它对每个遗留问题自行决断并继续推进。例：小问题写进进度日志，留给以后。"
+   }
+  },
+  "pick": {
+   "pstack": "多帮手竞速",
+   "mattpocock": "追踪器上的工单图",
+   "superpowers": "每任务全新评审者"
+  },
+  "bestWhy": "同时建带链接的工单，只出一条分支",
+  "cases": [
+   {
+    "case": "工单挂在追踪器上",
+    "winner": "mattpocock",
+    "why": "每工单独立副本，最后统一评审"
+   },
+   {
+    "case": "每任务过质量关",
+    "winner": "superpowers",
+    "why": "每个任务先检查再进下一个"
+   },
+   {
+    "case": "对比相互竞争的尝试",
+    "winner": "pstack",
+    "why": "同一任务、多次尝试、规则定胜负"
+   },
+   {
+    "case": "长时间无人值守运行",
+    "winner": "superpowers",
+    "why": "从不等待；把自己的决定写下来"
+   },
+   {
+    "case": "大量并行核查",
+    "winner": "pstack",
+    "why": "拆分任务，一份带证据的报告"
+   }
+  ],
+  "sources": [
+   "pstack swarm",
+   "mattpocock implement-spec",
+   "superpowers subagent-driven-development",
+   "mattpocock implement",
+   "superpowers executing-plans",
+   "superpowers dispatching-parallel-agents"
+  ]
+ },
+ "code-review": {
+  "topic": "评审一处改动",
+  "aspects": {
+   "When": "何时使用",
+   "Strict": "严格度",
+   "Steps": "步骤",
+   "Asks you?": "是否询问你",
+   "Reviewers": "审查者",
+   "Cost": "成本",
+   "Output": "产出",
+   "Edge": "独到之处"
+  },
+  "values": {
+   "When": {
+    "pstack": "==高风险==或争议大的改动",
+    "mattpocock": "==起点==之后的全部改动",
+    "superpowers": "==每个任务==之后",
+    "impeccable": "==界面==观感如何"
+   },
+   "Strict": {
+    "pstack": "多模型、==一位裁决==",
+    "mattpocock": "两项==独立==检查",
+    "superpowers": "问题按严重度==排序==",
+    "impeccable": "逐项==打分== 0 到 4"
+   },
+   "Steps": {
+    "pstack": "圈范围、写目标、==齐发==、裁决",
+    "mattpocock": "钉起点、找规格、==双检==、报告",
+    "superpowers": "取 ID、==派出==、修复",
+    "impeccable": "==盲测==双检、汇总、追问"
+   },
+   "Asks you?": {
+    "pstack": "只在==目标不清==时",
+    "mattpocock": "问==起点==与规格",
+    "superpowers": "==不问==你任何问题",
+    "impeccable": "报告后 ==2-4 个问题=="
+   },
+   "Reviewers": {
+    "pstack": "==四个==不同的 AI 模型",
+    "mattpocock": "==两个==帮手各查一项",
+    "superpowers": "==一位==全新评审者",
+    "impeccable": "==两个==独立帮手"
+   },
+   "Cost": {
+    "pstack": "==最高==：四个模型",
+    "mattpocock": "==中等==：两个帮手",
+    "superpowers": "==最低==：一位评审者",
+    "impeccable": "==重==：浏览器加扫描器"
+   },
+   "Output": {
+    "pstack": "裁决，==不改码==",
+    "mattpocock": "两份==报告==、一份摘要",
+    "superpowers": "表扬、==问题==、裁决",
+    "impeccable": "报告 + ==存档副本=="
+   },
+   "Edge": {
+    "pstack": "模型共识==分量最重==",
+    "mattpocock": "内置==代码异味==清单",
+    "superpowers": "列出它==跳过了==什么",
+    "impeccable": "只管设计，==不管代码=="
+   }
+  },
+  "details": {
+   "When": {
+    "pstack": "人们对一处改动有分歧，或犯错代价高昂时使用。它自己的原话是「找出盲区」和「把它撕开」。例：发布带支付重试的新代码之前。",
+    "mattpocock": "你指定一个起点——commit、分支或 tag——它评审其后的一切改动。例：开 PR 前说「评审 main 之后的全部」。",
+    "superpowers": "计划中的每个任务之后必须有它，大特性完成后要有它，进 main 之前要有它。例：你完成 5 个任务里的第 2 个，进第 3 个之前先评审。",
+    "impeccable": "它评判一块屏幕看上去如何、用起来什么感受，不评判代码能否工作。例：「点评一下设置弹窗」，或丢给你主页的链接。"
+   },
+   "Strict": {
+    "pstack": "几个不同的 AI 模型评审同一处改动，然后由主 agent 整理发现、剔除吹毛求疵。例：一个模型标记缺少检查，主 agent 细看后将其驳回。",
+    "mattpocock": "它把「规范」（是否遵守团队规则）和「规格」（是否做了要求的事）分开评判，两类结果绝不混在一起。例：代码可以条条合规却做错了事：一项过、一项挂。",
+    "superpowers": "每个问题标记为 Critical、Important 或 Minor，Critical 和 Important 必须先修才能继续。例：缺加载条是 Important；一个没解释的魔法数字是 Minor。",
+    "impeccable": "十项易用性检查各打 0 到 4 分，十项全适用时总分 40。例：「防止用户犯错」得了 1 分，于是上了优先修复清单。"
+   },
+   "Steps": {
+    "pstack": "它圈定改动，写一段说明这次改动为什么而做，同时启动全部评审者，汇总发现，再分成四堆。例：改动是你分支上的全部内容，目标是「支付失败时自动重试」。",
+    "mattpocock": "它核实起点真实存在，找到规格和团队规则，同时跑两个帮手，然后并排展示两份报告。例：它从 commit message 提到的 issue #45 里找到了规格。",
+    "superpowers": "它抓取起点和终点的 commit ID，填表，派出一位评审者，然后按返回结果行动。例：起点 a7981ec，终点 3df7661。",
+    "impeccable": "一个帮手评审设计，另一个跑问题扫描器，彼此看不到对方的工作。然后主 agent 写一份报告并向你提问。例：扫描器标出一处看不清的灰色文字。"
+   },
+   "Asks you?": {
+    "pstack": "只有当它判断不出这次改动想干什么时才问。它绝不亲自改你的代码。例：分支上没有 commit message 也没有 PR 描述。",
+    "mattpocock": "你没给起点，或它找不到规格，它就会问你。例：你说「评审我的分支」，它问拿哪个 commit 做对比。",
+    "superpowers": "技能从不停下来问你；主 agent 决定修什么，还可以顶回去。例：评审者要求重命名某函数，agent 拿出测试证明没问题并拒绝。",
+    "impeccable": "报告出来后它问你先修什么、投入多深。发现的高优先级问题少于 3 个时可以省过。例：「只修前 3 个，还是全修？」"
+   },
+   "Reviewers": {
+    "pstack": "默认让 Opus、Fable、Sonnet 和 Haiku 拿到相同的指令，价值来自它们思考方式的差异。例：你可以在设置文件里改这份名单。",
+    "mattpocock": "一个帮手查规范、一个帮手查规格，并排进行，谁也带偏不了谁。例：查规范的帮手永远看不到查规格帮手的笔记。",
+    "superpowers": "一位帮手只拿到 commit 范围、一份简短摘要和计划，永远拿不到你的聊天记录。它甚至被叮嘱不许再启动更多评审者。例：它评审 a7981ec 到 3df7661，此外一无所知。",
+    "impeccable": "一个帮手评审设计；另一个跑问题扫描器，并在可能时用浏览器打开真实页面核查。例：若无法拆分工作，报告必须以 DEGRADED 警告开头。"
+   },
+   "Cost": {
+    "pstack": "四次评审运行加一次裁决，成本最高、耗时最长（据步骤推断）。例：漏掉一个 bug 代价很大时才值得。",
+    "mattpocock": "两个帮手，报告各不超过 400 字，外加一次汇总（据步骤推断）。例：每条分支跑一次也负担得起。",
+    "superpowers": "一位帮手加几条 git 命令（据步骤推断）。例：便宜到每个任务之后都能跑。",
+    "impeccable": "两个帮手、一次代码扫描、一次浏览器核查、一份存档报告和一份分数历史（据步骤推断）。例：留给真正要紧的屏幕。"
+   },
+   "Output": {
+    "pstack": "一份报告：按 Act On、Consider、Noted、Dismissed 分类，外加一张模型共识分布图。它不改你的代码。例：「Act On：调用没有时限，4 个模型里 3 个提出。」",
+    "mattpocock": "一个规范区块和一个规格区块，原样保留，再各配一行摘要。例：「规范：3 条发现。规格：1 条发现，缺输入校验」。",
+    "superpowers": "先说优点，问题从重到轻排列，最后给结论：能上或不能上。例：「Important：没有加载条。可以继续。」",
+    "impeccable": "聊天里给分数表、头部问题和假用户的红旗；另有存档副本存入 .impeccable/critique/。例：分数历史 24、28、32（满分 40）。"
+   },
+   "Edge": {
+    "pstack": "两个以上模型各自独立发现的同一问题是最强信号。例：三个模型都标出同一个时序 bug，直接进 Act On。",
+    "mattpocock": "即使团队没写规则，它也固定检查 12 条经典的混乱代码征兆；团队自己的规则说了算。例：它说「疑似 Feature Envy」，但从不报硬错误。",
+    "superpowers": "评审者把因跑题而略过的内容写下来，没有东西会被无声吞掉。例：「已跳过：数据库变更时机，不在计划内」。",
+    "impeccable": "它评判观感、流程和易用性，扫描器标记已知的设计错误。它不会告诉你逻辑对不对。例：它抓得住看不清的灰字，抓不住算错的总价。"
+   }
+  },
+  "pick": {
+   "pstack": "多模型拆解",
+   "mattpocock": "规范与规格双查",
+   "superpowers": "快速新鲜视角检查",
+   "impeccable": "评审一个界面"
+  },
+  "bestWhy": "拿规格和规则双重检验代码",
+  "cases": [
+   {
+    "case": "大型高风险改动",
+    "winner": "pstack",
+    "why": "多个模型抓盲区"
+   },
+   {
+    "case": "对着工单提的 PR",
+    "winner": "mattpocock",
+    "why": "规格检查抓住做错或缺做的特性"
+   },
+   {
+    "case": "每个小任务之后",
+    "winner": "superpowers",
+    "why": "最便宜：一位全新评审者，两个 commit ID"
+   },
+   {
+    "case": "单人快速自检",
+    "winner": "superpowers",
+    "why": "一位评审者，零配置，零提问"
+   },
+   {
+    "case": "打磨 UI 屏幕",
+    "winner": "impeccable",
+    "why": "给易用性打分，核查真实页面"
+   }
+  ],
+  "sources": [
+   "pstack interrogate",
+   "mattpocock code-review",
+   "superpowers requesting-code-review",
+   "impeccable critique",
+   "pstack thermo-nuclear-code-quality-review (harsher structure-only sibling)",
+   "impeccable audit (accessibility and performance check)"
+  ]
+ },
+ "pr": {
+  "topic": "收尾落地：PR 与分支",
+  "aspects": {
+   "When": "何时使用",
+   "Strict": "严格度",
+   "Steps": "步骤",
+   "Asks you?": "是否询问你",
+   "Touches": "改动范围",
+   "Output": "产出",
+   "Best size": "适用规模",
+   "Edge": "独到之处"
+  },
+  "values": {
+   "When": {
+    "pstack": "PR 很==混乱==",
+    "mattpocock": "要写 ==PR 文案==",
+    "superpowers": "活儿==干完==、测试通过"
+   },
+   "Strict": {
+    "pstack": "先亮==计划==",
+    "mattpocock": "固定==格式==、惜字如金",
+    "superpowers": "==测试==必须先通过"
+   },
+   "Steps": {
+    "pstack": "查看、计划、==修复==、复核",
+    "mattpocock": "填==三==个区块",
+    "superpowers": "测、查、==菜单==、执行、清理"
+   },
+   "Asks you?": {
+    "pstack": "==要==，改写 commit 之前",
+    "mattpocock": "==不问==、直接写",
+    "superpowers": "==永远==问：三选一"
+   },
+   "Touches": {
+    "pstack": "改的是 ==commits==，不是代码",
+    "mattpocock": "==什么都不碰==，只写文案",
+    "superpowers": "真的会==合并==或推送"
+   },
+   "Output": {
+    "pstack": "更干净的 ==commits==、评审者导读",
+    "mattpocock": "一份 ==PR 文案==",
+    "superpowers": "合并、开 PR，==或维持原状=="
+   },
+   "Best size": {
+    "pstack": "==中大型==、混乱的",
+    "mattpocock": "==任意==规模",
+    "superpowers": "==任意==完成的分支"
+   },
+   "Edge": {
+    "pstack": "绝不==藏起==真实改动",
+    "mattpocock": "图示 + ==回退==评级",
+    "superpowers": "只清理==自己建==的目录"
+   }
+  },
+  "details": {
+   "When": {
+    "pstack": "PR 难读时使用：commit 乱、描述过时或改动混杂。例：14 个 commit 全叫「wip」和「fix」。",
+    "mattpocock": "凡是 agent 要写解释一段 PR 的文字，都用它。例：你做完登录特性，需要 PR 描述。",
+    "superpowers": "代码完成、测试通过、要决定如何并入主干代码时使用。例：功能能跑了，你犯嘀咕：现在就合并，还是开个 PR？"
+   },
+   "Strict": {
+    "pstack": "改写 commit 或 force-push 之前，它必须先把计划亮给你。例：「14 个 commit 压成 5 个，按构建顺序排。」",
+    "mattpocock": "没有开场白、句子短，只有三个固定区块。例：Summary、Evidence、Merge Danger。",
+    "superpowers": "测试不过它就停下并展示失败，全部通过之前不出现任何选项。例：2 条测试失败，所以它不提供合并选项。"
+   },
+   "Steps": {
+    "pstack": "它读 PR、找问题、定修复计划、执行，然后核查代码本身分毫未动。例：它对全部文件比对执行前后的指纹。",
+    "mattpocock": "它给改动画一张小图，展示前后证据，然后给风险评级。例：谁调用谁的小地图、一条测试先失败后通过，以及「单向门」标记。",
+    "superpowers": "它跑全部测试，判断自己身处哪种目录，给出三个选项，执行你选的那个，然后清理。例：你选方案 2：推送代码并开 PR。"
+   },
+   "Asks you?": {
+    "pstack": "只有你主动要求、或同意了它的计划，它才改写 commit。例：它展示将如何分组 commit，等你点头。",
+    "mattpocock": "格式里没有问题环节，所以它直接写 PR 文案。例：一条回复就给你全部 PR 文案。",
+    "superpowers": "你选：合并、推送并开 PR，或原地不动。要丢弃成果必须先申请再输入 discard。例：它不确定合入哪个分支时也会问。"
+   },
+   "Touches": {
+    "pstack": "commit 列表和 PR 文案会变，但最终代码必须分毫不变。例：执行前后的文件指纹完全一致。",
+    "mattpocock": "它只写 PR 文案。例：没有任何 commit 或代码文件被改动。",
+    "superpowers": "它跑真实的 git 命令：方案 1 合并、删分支并清掉多余的工作目录；方案 2 推送。例：git merge，然后 git branch -d。"
+   },
+   "Output": {
+    "pstack": "更整齐的 commit、一段简短摘要、一份重点文件导读。例：「主逻辑在 src/retry.ts，其余是自动生成的」。",
+    "mattpocock": "一段带图示的 Summary、截图或测试输出之类的 Evidence，以及 Merge Danger 评级。例：「Blast Radius: 结算页」。",
+    "superpowers": "分支最终落入三种状态之一。例：PR 已开、工作目录保留，评审意见可以直接在那儿修。"
+   },
+   "Best size": {
+    "pstack": "适合大而乱或杂乱的 PR。如果确实太大，它建议拆分而不是打磨。例：一个 900 行、把清理和新特性混在一起的 PR。",
+    "mattpocock": "小 PR 和大 PR 都行，因为它会挑能说明问题的最小图示。例：单文件修复只配三行简图说明改了什么。",
+    "superpowers": "规模无关；它只决定分支如何落地。例：你花了一天时间做的特性分支。"
+   },
+   "Edge": {
+    "pstack": "它不会把应用行为的真实改动藏进「清理」里。例：逻辑修复必须点名道姓，不许悄悄塞进一个整洁 commit。",
+    "mattpocock": "它用小图示，并说明改动是单向门（难以回退）还是双向门（容易回退）。例：删除客户数据是单向门。",
+    "superpowers": "它只删除自己创建的多余工作目录，绝不自作主张强删。例：别的工具建的目录它碰都不碰。"
+   }
+  },
+  "pick": {
+   "pstack": "让 PR 变得可读",
+   "mattpocock": "快速写出清晰的 PR 正文",
+   "superpowers": "选择合并还是开 PR"
+  },
+  "bestWhy": "证据与合并风险提前摆明",
+  "cases": [
+   {
+    "case": "写 PR 文案",
+    "winner": "mattpocock",
+    "why": "摘要、证据、风险一个格式搞定"
+   },
+   {
+    "case": "混乱的 14-commit PR",
+    "winner": "pstack",
+    "why": "整理 commit 并给评审者导读"
+   },
+   {
+    "case": "特性完成、不知如何落地",
+    "winner": "superpowers",
+    "why": "菜单：合并、PR，或保留"
+   },
+   {
+    "case": "有评审者的团队 PR、风险高",
+    "winner": "mattpocock",
+    "why": "标出难回退的改动与可能的破坏面"
+   },
+   {
+    "case": "单人项目、本地合并",
+    "winner": "superpowers",
+    "why": "合并、清理、删分支一条龙"
+   }
+  ],
+  "sources": [
+   "pstack make-pr-easy-to-review",
+   "mattpocock pr",
+   "superpowers finishing-a-development-branch"
+  ]
+ }
+}

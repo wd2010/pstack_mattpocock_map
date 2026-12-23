@@ -1,0 +1,136 @@
+{
+ "topic": "找出并修复 bug",
+ "aspects": {
+  "When": "何时使用",
+  "Strict": "严格度",
+  "Steps": "步骤",
+  "Asks you?": "是否询问你",
+  "Output": "产出",
+  "Calls": "调用",
+  "Best size": "适用规模",
+  "Edge": "独到之处"
+ },
+ "values": {
+  "When": {
+   "pstack": "任何==调试==时刻",
+   "mattpocock": "==疑难==或缓慢的 bug",
+   "superpowers": "任何 bug，==修复之前=="
+  },
+  "Strict": {
+   "pstack": "==轻==规则、无步骤",
+   "mattpocock": "==六阶段==、有理由才可跳",
+   "superpowers": "==零例外==、四阶段"
+  },
+  "Steps": {
+   "pstack": "复现、连问==为什么==、搜同款",
+   "mattpocock": "闭环、收缩、==排猜==、修复",
+   "superpowers": "证据、对照、==单次一猜==、修复"
+  },
+  "Asks you?": {
+   "pstack": "==从不==停下问",
+   "mattpocock": "展示==排好序的猜测==",
+   "superpowers": "==3 次修复失败==后才问"
+  },
+  "Output": {
+   "pstack": "在==根因==修复、处处修复",
+   "mattpocock": "测试 + ==注明病因==",
+   "superpowers": "失败测试，==仅一次==修复"
+  },
+  "Calls": {
+   "pstack": "==无==，只是一种心态",
+   "mattpocock": "先读==项目笔记==",
+   "superpowers": "==测试与核查==技能"
+  },
+  "Best size": {
+   "pstack": "==任意==规模、轻量",
+   "mattpocock": "==疑难==、偶发或缓慢",
+   "superpowers": "==顽固== bug、赶时间"
+  },
+  "Edge": {
+   "pstack": "掩盖式检查就是==创可贴==",
+   "mattpocock": "==打标签==的调试日志",
+   "superpowers": "==3 连败==说明设计有问题"
+  }
+ },
+ "details": {
+  "When": {
+   "pstack": "它是 AI 每次调试时都遵循的背景规则；你不会亲自运行它。例：应用因为一个空值崩溃了。",
+   "mattpocock": "东西坏了、报错、失败或变慢时使用，或你说「诊断」时。例：结算功能二十次里失败一次。",
+   "superpowers": "任何失败测试、线上 bug、慢代码或坏构建都用它，赶时间时尤其要用。例：CI 红了，你想快点打补丁。"
+  },
+  "Strict": {
+   "pstack": "六条短规则，没有固定流程。例：先复现 bug；绝不为隐藏崩溃而新增检查。",
+   "mattpocock": "一套完整流程；只有说明理由才能跳过某个阶段。例：bug 本身已极小时才允许跳过收缩阶段。",
+   "superpowers": "找到真正病因之前不许修复，且每个阶段完成后才进入下一阶段。例：没追踪到坏值的来路就不打补丁。"
+  },
+  "Steps": {
+   "pstack": "让 bug 再次发生，反复追问「为什么？」，然后修掉同一错误的每一处副本。例：在代码里搜出其他文件里同样缺失的检查。",
+   "mattpocock": "先建一个快速的成败检查，收缩样例，排 3-5 个猜测并逐一验证，带着测试修复，再清理。例：一个 2 秒的小脚本，只在 bug 出现时失败。",
+   "superpowers": "读报错，与正常工作的代码对照，一次只验证一个猜测，最后只做一处修复。例：在每个环节记录进出数据，看数据在哪断掉。"
+  },
+  "Asks you?": {
+   "pstack": "它没有确认环节；规则在 AI 工作时自动生效。例：它不打招呼就把崩溃修了。",
+   "mattpocock": "动手验证前，它把自己的猜测排好序给你看，但你不在场它也继续。例：你回一句「#3 我们昨天改过了」，它就把那个猜测提前。",
+   "superpowers": "三次修复都失败后，它停下来和你聊整体设计。例：每次修复都在别处弄坏新东西。"
+  },
+  "Output": {
+   "pstack": "在真正的病因处修复，同一错误出现的每个角落都不放过。例：把所有传空值的地方都修掉，不只一处。",
+   "mattpocock": "一条修复前失败的测试（如果有合适的位置可写），病因写进 commit message。例：「病因：重启后保存的设置文件失效。」",
+   "superpowers": "先一条能重现 bug 的测试，然后只做一处改动。例：不搭车顺手清理。"
+  },
+  "Calls": {
+   "pstack": "它不指向其他技能；它只是一种思维方式。例：它塑造 AI 修崩溃的方式，不带任何额外工具。",
+   "mattpocock": "它先读项目的词汇表和该区域的既往决策笔记。例：它沿用项目里已有的部件命名。",
+   "superpowers": "它用 test-driven-development 技能写失败测试，说「修好了」之前先过 verification-before-completion。例：宣布成功前它重跑测试。"
+  },
+  "Best size": {
+   "pstack": "足够轻，一次快速崩溃也适用。例：空值问题一行修复。",
+   "mattpocock": "bug 只偶发、或什么东西变慢时最强。例：它能把 100 次才出现 1 次的 bug 变得高频出现，方便研究。",
+   "superpowers": "为反复失败和「就快速修一下」的时刻而生。例：你的第二次修复也没奏效。"
+  },
+  "Edge": {
+   "pstack": "「为空就跳过」这类只堵崩溃的检查，是在藏 bug 而不是修 bug。例：应该去查值为什么是空的。",
+   "mattpocock": "每条临时日志都带唯一标签，如 [DEBUG-a4f2]，一次搜索全部定位。例：完工后按标签搜索并删除全部匹配行。",
+   "superpowers": "三连败说明设计错了，不只是猜测错了。例：部件间共享的数据每次都引发新问题。"
+  }
+ },
+ "pick": {
+  "pstack": "修病因，不修症状",
+  "mattpocock": "疑难 bug，紧凑闭环",
+  "superpowers": "步骤严格，不许瞎猜"
+ },
+ "bestWhy": "一套快速可复跑的检查胜过瞎猜",
+ "cases": [
+  {
+   "case": "疑难偶发 bug",
+   "winner": "mattpocock",
+   "why": "闭环、收缩、排好序的猜测"
+  },
+  {
+   "case": "快速崩溃",
+   "winner": "pstack",
+   "why": "修病因，搜同款错误"
+  },
+  {
+   "case": "第三次修复失败",
+   "winner": "superpowers",
+   "why": "三连败：重新审视设计"
+  },
+  {
+   "case": "性能回退",
+   "winner": "mattpocock",
+   "why": "先测速，再定位改动"
+  },
+  {
+   "case": "bug 横跨 CI 与多服务",
+   "winner": "superpowers",
+   "why": "先在每个交接处记日志"
+  }
+ ],
+ "sources": [
+  "pstack principle-fix-root-causes",
+  "mattpocock diagnosing-bugs",
+  "superpowers systematic-debugging",
+  "pstack bug-fix playbook"
+ ]
+}
